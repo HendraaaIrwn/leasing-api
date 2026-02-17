@@ -1,0 +1,1073 @@
+API test started at 2026-02-17T07:44:10Z
+Run ID: 1771314250
+Base URL: http://localhost:8080/api/v1
+================================================================
+PREFLIGHT
+BASE_URL: http://localhost:8080/api/v1
+HEALTHZ: http://localhost:8080/api/v1/healthz -> 200
+READYZ: http://localhost:8080/api/v1/readyz -> 200
+
+================================================================
+OPERATION: POST /auth/login
+REQUEST: POST http://localhost:8080/api/v1/auth/login
+EXPECTED_STATUS_REGEX: 200
+AUTH: none
+REQUEST_BODY: {"identifier":"+6281212345678","pin":"123456","login_method":"pin"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 7cec4a61f4e59eb9
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 1396
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Login berhasil","data":{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImV4cCI6MTc3MTMxNTE1MCwicm9sZXMiOlsiU1VQRVJfQURNSU4iXSwicGVybWlzc2lvbnMiOlsiYXBwcm92ZV9jb250cmFjdCIsImNyZWF0ZV9jb250cmFjdCIsImNyZWF0ZV9zdXJ2ZXkiLCJleHBvcnRfcmVwb3J0IiwibWFuYWdlX29hdXRoIiwibWFuYWdlX3VzZXIiLCJyZWNvcmRfcGF5bWVudCIsInNlbmRfbm90aWYiLCJ2aWV3X2NvbnRyYWN0Iiwidmlld19kYXNoYm9hcmQiLCJ2aWV3X3BheW1lbnQiLCJ2aWV3X3N1cnZleSJdLCJ0eXAiOiJhY2Nlc3MifQ.VmaqJ4X-Yl2sFrSZ_0XjnhjHAjG5HKLZ1ahjLLoL0Bg","refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImV4cCI6MTc3MTkxOTA1MCwicm9sZXMiOlsiU1VQRVJfQURNSU4iXSwicGVybWlzc2lvbnMiOlsiYXBwcm92ZV9jb250cmFjdCIsImNyZWF0ZV9jb250cmFjdCIsImNyZWF0ZV9zdXJ2ZXkiLCJleHBvcnRfcmVwb3J0IiwibWFuYWdlX29hdXRoIiwibWFuYWdlX3VzZXIiLCJyZWNvcmRfcGF5bWVudCIsInNlbmRfbm90aWYiLCJ2aWV3X2NvbnRyYWN0Iiwidmlld19kYXNoYm9hcmQiLCJ2aWV3X3BheW1lbnQiLCJ2aWV3X3N1cnZleSJdLCJ0eXAiOiJyZWZyZXNoIn0.Op-U8Gm4tXejntJXOPXQPyiCo1w5PAYwwFwssbVuVKE","token_type":"Bearer","expires_in":900,"user":{"user_id":1,"phone_number":"+6281212345678","email":"superadmin@leasingbdg.id","full_name":"Andi - Super Admin","is_active":true,"last_login":"2026-02-17T14:44:10.227943+07:00","failed_attempts":0,"created_at":"2026-02-17T07:40:19.212762Z","updated_at":"2026-02-17T14:44:10.227943+07:00","roles":[{"role_id":1,"role_name":"SUPER_ADMIN","description":"SUPER_ADMIN role"}]}}}
+
+================================================================
+OPERATION: POST /auth/login
+REQUEST: POST http://localhost:8080/api/v1/auth/login
+EXPECTED_STATUS_REGEX: 200
+AUTH: none
+REQUEST_BODY: {"identifier":"+6281788990011","pin":"112233","login_method":"pin"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 51ca90fdadb4d650
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 1079
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Login berhasil","data":{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjMsImV4cCI6MTc3MTMxNTE1MCwicm9sZXMiOlsiU0FMRVMiXSwicGVybWlzc2lvbnMiOlsiY3JlYXRlX2NvbnRyYWN0IiwiZXhwb3J0X3JlcG9ydCIsInZpZXdfY29udHJhY3QiLCJ2aWV3X2Rhc2hib2FyZCIsInZpZXdfcGF5bWVudCJdLCJ0eXAiOiJhY2Nlc3MifQ.nQ808yDtKyOMyZY6Q4dWkAKf6HToruBbjh4Y2gn6Upo","refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjMsImV4cCI6MTc3MTkxOTA1MCwicm9sZXMiOlsiU0FMRVMiXSwicGVybWlzc2lvbnMiOlsiY3JlYXRlX2NvbnRyYWN0IiwiZXhwb3J0X3JlcG9ydCIsInZpZXdfY29udHJhY3QiLCJ2aWV3X2Rhc2hib2FyZCIsInZpZXdfcGF5bWVudCJdLCJ0eXAiOiJyZWZyZXNoIn0.gHBkG3Jjj4FDuwSWfuTmaahmPbpdR4LJ3NfxKNqdznA","token_type":"Bearer","expires_in":900,"user":{"user_id":3,"phone_number":"+6281788990011","email":"sales1@leasingbdg.id","full_name":"Ani Sales - Marketing","is_active":true,"last_login":"2026-02-17T14:44:10.269893+07:00","failed_attempts":0,"created_at":"2026-02-17T07:40:19.212762Z","updated_at":"2026-02-17T14:44:10.269893+07:00","roles":[{"role_id":3,"role_name":"SALES","description":"SALES role"}]}}}
+
+================================================================
+OPERATION: POST /auth/login
+REQUEST: POST http://localhost:8080/api/v1/auth/login
+EXPECTED_STATUS_REGEX: 200
+AUTH: none
+REQUEST_BODY: {"identifier":"+6281556789123","pin":"654321","login_method":"pin"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 52b4805bbbdea252
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 1514
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Login berhasil","data":{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsImV4cCI6MTc3MTMxNTE1MCwicm9sZXMiOlsiQURNSU5fQ0FCQU5HIiwiU1VQRVJfQURNSU4iXSwicGVybWlzc2lvbnMiOlsiYXBwcm92ZV9jb250cmFjdCIsImNyZWF0ZV9jb250cmFjdCIsImNyZWF0ZV9zdXJ2ZXkiLCJleHBvcnRfcmVwb3J0IiwibWFuYWdlX29hdXRoIiwibWFuYWdlX3VzZXIiLCJyZWNvcmRfcGF5bWVudCIsInNlbmRfbm90aWYiLCJ2aWV3X2NvbnRyYWN0Iiwidmlld19kYXNoYm9hcmQiLCJ2aWV3X3BheW1lbnQiLCJ2aWV3X3N1cnZleSJdLCJ0eXAiOiJhY2Nlc3MifQ.BUft-v8XE1_dHUITOUVLbaHHURhtUD1I-jYl-PlrOmc","refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsImV4cCI6MTc3MTkxOTA1MCwicm9sZXMiOlsiQURNSU5fQ0FCQU5HIiwiU1VQRVJfQURNSU4iXSwicGVybWlzc2lvbnMiOlsiYXBwcm92ZV9jb250cmFjdCIsImNyZWF0ZV9jb250cmFjdCIsImNyZWF0ZV9zdXJ2ZXkiLCJleHBvcnRfcmVwb3J0IiwibWFuYWdlX29hdXRoIiwibWFuYWdlX3VzZXIiLCJyZWNvcmRfcGF5bWVudCIsInNlbmRfbm90aWYiLCJ2aWV3X2NvbnRyYWN0Iiwidmlld19kYXNoYm9hcmQiLCJ2aWV3X3BheW1lbnQiLCJ2aWV3X3N1cnZleSJdLCJ0eXAiOiJyZWZyZXNoIn0.-0D1OCpVyitDhdT9zZOmuDfdAFP9EeYuC0sCeuni9a8","token_type":"Bearer","expires_in":900,"user":{"user_id":2,"phone_number":"+6281556789123","email":"adminbdg@leasingbdg.id","full_name":"Budi Admin - Admin Cabang","is_active":true,"last_login":"2026-02-17T14:44:10.29851+07:00","failed_attempts":0,"created_at":"2026-02-17T07:40:19.212762Z","updated_at":"2026-02-17T14:44:10.29851+07:00","roles":[{"role_id":2,"role_name":"ADMIN_CABANG","description":"ADMIN_CABANG role"},{"role_id":1,"role_name":"SUPER_ADMIN","description":"SUPER_ADMIN role"}]}}}
+
+================================================================
+OPERATION: POST /auth/login
+REQUEST: POST http://localhost:8080/api/v1/auth/login
+EXPECTED_STATUS_REGEX: 200
+AUTH: none
+REQUEST_BODY: {"identifier":"+6289612345678","pin":"990011","login_method":"pin"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 9d6c808235c47a6b
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 1077
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Login berhasil","data":{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjYsImV4cCI6MTc3MTMxNTE1MCwicm9sZXMiOlsiRklOQU5DRSJdLCJwZXJtaXNzaW9ucyI6WyJleHBvcnRfcmVwb3J0IiwicmVjb3JkX3BheW1lbnQiLCJ2aWV3X2NvbnRyYWN0Iiwidmlld19kYXNoYm9hcmQiLCJ2aWV3X3BheW1lbnQiXSwidHlwIjoiYWNjZXNzIn0.ZkF7RMK3aR68ZNMF7cX4g5imkVNBwbBTDv_kC1By91M","refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjYsImV4cCI6MTc3MTkxOTA1MCwicm9sZXMiOlsiRklOQU5DRSJdLCJwZXJtaXNzaW9ucyI6WyJleHBvcnRfcmVwb3J0IiwicmVjb3JkX3BheW1lbnQiLCJ2aWV3X2NvbnRyYWN0Iiwidmlld19kYXNoYm9hcmQiLCJ2aWV3X3BheW1lbnQiXSwidHlwIjoicmVmcmVzaCJ9.5faG-AZMIc3CWM0kA4vmmVwrMEFrJsqY9iWp5u6mk8I","token_type":"Bearer","expires_in":900,"user":{"user_id":6,"phone_number":"+6289612345678","email":"finance@leasingbdg.id","full_name":"Rina Finance","is_active":true,"last_login":"2026-02-17T14:44:10.329717+07:00","failed_attempts":0,"created_at":"2026-02-17T07:40:19.212762Z","updated_at":"2026-02-17T14:44:10.329717+07:00","roles":[{"role_id":6,"role_name":"FINANCE","description":"FINANCE role"}]}}}
+
+================================================================
+OPERATION: POST /auth/login
+REQUEST: POST http://localhost:8080/api/v1/auth/login
+EXPECTED_STATUS_REGEX: 200
+AUTH: none
+REQUEST_BODY: {"identifier":"+6281314151617","pin":"121212","login_method":"pin"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: f45b795d413fab8f
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 999
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Login berhasil","data":{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjcsImV4cCI6MTc3MTMxNTE1MCwicm9sZXMiOlsiQ1VTVE9NRVIiXSwicGVybWlzc2lvbnMiOlsidmlld19jb250cmFjdCIsInZpZXdfZGFzaGJvYXJkIiwidmlld19wYXltZW50Il0sInR5cCI6ImFjY2VzcyJ9.pYQDtS65PCeMYqju7_MbELTSrHmYYmbnIPZumLFMQz8","refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjcsImV4cCI6MTc3MTkxOTA1MCwicm9sZXMiOlsiQ1VTVE9NRVIiXSwicGVybWlzc2lvbnMiOlsidmlld19jb250cmFjdCIsInZpZXdfZGFzaGJvYXJkIiwidmlld19wYXltZW50Il0sInR5cCI6InJlZnJlc2gifQ.d04wNHN96JvhurZayytShifXUR8mwLEHrk4sYiKB300","token_type":"Bearer","expires_in":900,"user":{"user_id":7,"phone_number":"+6281314151617","email":"kangdian@gmail.com","full_name":"Kang Dian - Customer","is_active":true,"last_login":"2026-02-17T14:44:10.357279+07:00","failed_attempts":0,"created_at":"2026-02-17T07:40:19.212762Z","updated_at":"2026-02-17T14:44:10.357279+07:00","roles":[{"role_id":7,"role_name":"CUSTOMER","description":"CUSTOMER role"}]}}}
+
+================================================================
+OPERATION: POST /auth/refresh
+REQUEST: POST http://localhost:8080/api/v1/auth/refresh
+EXPECTED_STATUS_REGEX: 200
+AUTH: none
+REQUEST_BODY: {"refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImV4cCI6MTc3MTkxOTA1MCwicm9sZXMiOlsiU1VQRVJfQURNSU4iXSwicGVybWlzc2lvbnMiOlsiYXBwcm92ZV9jb250cmFjdCIsImNyZWF0ZV9jb250cmFjdCIsImNyZWF0ZV9zdXJ2ZXkiLCJleHBvcnRfcmVwb3J0IiwibWFuYWdlX29hdXRoIiwibWFuYWdlX3VzZXIiLCJyZWNvcmRfcGF5bWVudCIsInNlbmRfbm90aWYiLCJ2aWV3X2NvbnRyYWN0Iiwidmlld19kYXNoYm9hcmQiLCJ2aWV3X3BheW1lbnQiLCJ2aWV3X3N1cnZleSJdLCJ0eXAiOiJyZWZyZXNoIn0.Op-U8Gm4tXejntJXOPXQPyiCo1w5PAYwwFwssbVuVKE"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 5768f72abb45dbe1
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 1024
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Token baru diterbitkan","data":{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImV4cCI6MTc3MTMxNTE1MCwicm9sZXMiOlsiU1VQRVJfQURNSU4iXSwicGVybWlzc2lvbnMiOlsiYXBwcm92ZV9jb250cmFjdCIsImNyZWF0ZV9jb250cmFjdCIsImNyZWF0ZV9zdXJ2ZXkiLCJleHBvcnRfcmVwb3J0IiwibWFuYWdlX29hdXRoIiwibWFuYWdlX3VzZXIiLCJyZWNvcmRfcGF5bWVudCIsInNlbmRfbm90aWYiLCJ2aWV3X2NvbnRyYWN0Iiwidmlld19kYXNoYm9hcmQiLCJ2aWV3X3BheW1lbnQiLCJ2aWV3X3N1cnZleSJdLCJ0eXAiOiJhY2Nlc3MifQ.VmaqJ4X-Yl2sFrSZ_0XjnhjHAjG5HKLZ1ahjLLoL0Bg","expires_in":900,"refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImV4cCI6MTc3MTkxOTA1MCwicm9sZXMiOlsiU1VQRVJfQURNSU4iXSwicGVybWlzc2lvbnMiOlsiYXBwcm92ZV9jb250cmFjdCIsImNyZWF0ZV9jb250cmFjdCIsImNyZWF0ZV9zdXJ2ZXkiLCJleHBvcnRfcmVwb3J0IiwibWFuYWdlX29hdXRoIiwibWFuYWdlX3VzZXIiLCJyZWNvcmRfcGF5bWVudCIsInNlbmRfbm90aWYiLCJ2aWV3X2NvbnRyYWN0Iiwidmlld19kYXNoYm9hcmQiLCJ2aWV3X3BheW1lbnQiLCJ2aWV3X3N1cnZleSJdLCJ0eXAiOiJyZWZyZXNoIn0.Op-U8Gm4tXejntJXOPXQPyiCo1w5PAYwwFwssbVuVKE","token_type":"Bearer"}}
+
+================================================================
+OPERATION: GET /auth/me
+REQUEST: GET http://localhost:8080/api/v1/auth/me
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 1f3ebf01fbc67ed1
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 421
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Profil user","data":{"user_id":1,"phone_number":"+6281212345678","email":"superadmin@leasingbdg.id","full_name":"Andi - Super Admin","is_active":true,"last_login":"2026-02-17T14:44:10.227943+07:00","failed_attempts":0,"created_at":"2026-02-17T07:40:19.212762Z","updated_at":"2026-02-17T14:44:10.227943+07:00","roles":[{"role_id":1,"role_name":"SUPER_ADMIN","description":"SUPER_ADMIN role"}]}}
+
+================================================================
+OPERATION: GET /me/contracts
+REQUEST: GET http://localhost:8080/api/v1/me/contracts?page=1&limit=10
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: c07fcefcceef419c
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 345
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List kontrak milik sendiri","data":[{"contract_id":1,"contract_number":"KTR-2026-001","request_date":"2026-02-17T07:40:19.212762Z","status":"active","motor_name":"Honda Beat 2026 Hitam","cicilan_per_bulan":779166,"tenor_bulan":24,"outstanding_amount":17920818}],"meta":{"limit":10,"page":1,"total":1,"total_pages":1}}
+
+================================================================
+OPERATION: POST /users
+REQUEST: POST http://localhost:8080/api/v1/users
+EXPECTED_STATUS_REGEX: 201
+AUTH: bearer-present
+REQUEST_BODY: {"username":"apiuser1771314250","phone_number":"+629971314250","email":"api-user-1771314250@example.com","full_name":"API User 1771314250","pin":"123123","role_ids":[3]}
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: 0b73ad5e6b21fb7d
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 414
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"User berhasil dibuat","data":{"user_id":10,"username":"apiuser1771314250","phone_number":"+629971314250","email":"api-user-1771314250@example.com","full_name":"API User 1771314250","is_active":true,"failed_attempts":0,"created_at":"2026-02-17T14:44:10.462679+07:00","updated_at":"2026-02-17T14:44:10.462679+07:00","roles":[{"role_id":3,"role_name":"SALES","description":"SALES role"}]}}
+
+================================================================
+OPERATION: GET /users/{id}
+REQUEST: GET http://localhost:8080/api/v1/users/10
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: c6dbff2cf3f26d7d
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 405
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Detail user","data":{"user_id":10,"username":"apiuser1771314250","phone_number":"+629971314250","email":"api-user-1771314250@example.com","full_name":"API User 1771314250","is_active":true,"failed_attempts":0,"created_at":"2026-02-17T14:44:10.462679+07:00","updated_at":"2026-02-17T14:44:10.462679+07:00","roles":[{"role_id":3,"role_name":"SALES","description":"SALES role"}]}}
+
+================================================================
+OPERATION: PATCH /users/{id}
+REQUEST: PATCH http://localhost:8080/api/v1/users/10
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"full_name":"API User Updated 1771314250","is_active":true}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 6a3448e5e019c911
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 424
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"User berhasil diupdate","data":{"user_id":10,"username":"apiuser1771314250","phone_number":"+629971314250","email":"api-user-1771314250@example.com","full_name":"API User Updated 1771314250","is_active":true,"failed_attempts":0,"created_at":"2026-02-17T14:44:10.462679+07:00","updated_at":"2026-02-17T14:44:10.517431+07:00","roles":[{"role_id":3,"role_name":"SALES","description":"SALES role"}]}}
+
+================================================================
+OPERATION: POST /users/{id}/roles
+REQUEST: POST http://localhost:8080/api/v1/users/10/roles
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"role_ids":[3,4]}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: fdf398bae262ecb4
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 209
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Role user terupdate","data":{"roles":[{"role_id":3,"role_name":"SALES","description":"SALES role"},{"role_id":4,"role_name":"SURVEYOR","description":"SURVEYOR role"}],"user_id":10}}
+
+================================================================
+OPERATION: GET /roles
+REQUEST: GET http://localhost:8080/api/v1/roles
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: ca8c13751a09bfc3
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 590
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List role","data":[{"role_id":1,"role_name":"SUPER_ADMIN","description":"SUPER_ADMIN role"},{"role_id":2,"role_name":"ADMIN_CABANG","description":"ADMIN_CABANG role"},{"role_id":3,"role_name":"SALES","description":"SALES role"},{"role_id":4,"role_name":"SURVEYOR","description":"SURVEYOR role"},{"role_id":5,"role_name":"COLLECTION","description":"COLLECTION role"},{"role_id":6,"role_name":"FINANCE","description":"FINANCE role"},{"role_id":7,"role_name":"CUSTOMER","description":"CUSTOMER role"},{"role_id":8,"role_name":"SYSTEM","description":"SYSTEM role"}]}
+
+================================================================
+OPERATION: GET /permissions
+REQUEST: GET http://localhost:8080/api/v1/permissions
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 8901914587d0385c
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 1193
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List permission","data":[{"permission_id":1,"permission_type":"view_dashboard","description":"view_dashboard permission"},{"permission_id":2,"permission_type":"view_contract","description":"view_contract permission"},{"permission_id":3,"permission_type":"create_contract","description":"create_contract permission"},{"permission_id":4,"permission_type":"approve_contract","description":"approve_contract permission"},{"permission_id":5,"permission_type":"view_survey","description":"view_survey permission"},{"permission_id":6,"permission_type":"create_survey","description":"create_survey permission"},{"permission_id":7,"permission_type":"view_payment","description":"view_payment permission"},{"permission_id":8,"permission_type":"record_payment","description":"record_payment permission"},{"permission_id":9,"permission_type":"manage_user","description":"manage_user permission"},{"permission_id":10,"permission_type":"manage_oauth","description":"manage_oauth permission"},{"permission_id":11,"permission_type":"export_report","description":"export_report permission"},{"permission_id":12,"permission_type":"send_notif","description":"send_notif permission"}]}
+
+================================================================
+OPERATION: GET /roles/{id}/permissions
+REQUEST: GET http://localhost:8080/api/v1/roles/8/permissions
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 89ad4b4966d3c823
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 326
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Role permission","data":{"permissions":[{"permission_id":11,"permission_type":"export_report","description":"export_report permission"},{"permission_id":12,"permission_type":"send_notif","description":"send_notif permission"}],"role":{"role_id":8,"role_name":"SYSTEM","description":"SYSTEM role"}}}
+
+================================================================
+OPERATION: POST /roles/{id}/permissions
+REQUEST: POST http://localhost:8080/api/v1/roles/8/permissions
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"permission_ids":[11,12]}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 5ee2905db5a1115b
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 336
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Permission role terupdate","data":{"permissions":[{"permission_id":11,"permission_type":"export_report","description":"export_report permission"},{"permission_id":12,"permission_type":"send_notif","description":"send_notif permission"}],"role":{"role_id":8,"role_name":"SYSTEM","description":"SYSTEM role"}}}
+
+================================================================
+OPERATION: GET /oauth/providers
+REQUEST: GET http://localhost:8080/api/v1/oauth/providers
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: d627e5e59919a008
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 919
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List provider","data":[{"provider_id":1,"provider_name":"google","client_id":"google-client-id","redirect_uri":"https://api.leasingbdg.id/auth/google/callback","issuer_url":"https://accounts.google.com","active":true,"created_at":"2026-02-17T07:40:19.212762Z","updated_at":"2026-02-17T07:40:19.212762Z"},{"provider_id":2,"provider_name":"apple","client_id":"apple-client-id","redirect_uri":"https://api.leasingbdg.id/auth/apple/callback","issuer_url":"https://appleid.apple.com","active":true,"created_at":"2026-02-17T07:40:19.212762Z","updated_at":"2026-02-17T07:40:19.212762Z"},{"provider_id":3,"provider_name":"keycloak","client_id":"keycloak-client-1771314224","redirect_uri":"https://example.com/keycloak/callback-updated","issuer_url":"https://issuer.example.com/keycloak","active":true,"created_at":"2026-02-17T14:43:45.048516+07:00","updated_at":"2026-02-17T14:43:45.107258+07:00"}]}
+
+================================================================
+OPERATION: POST /oauth/providers
+REQUEST: POST http://localhost:8080/api/v1/oauth/providers
+EXPECTED_STATUS_REGEX: 201|409
+AUTH: bearer-present
+REQUEST_BODY: {"provider_name":"facebook","client_id":"facebook-client-1771314250","client_secret":"secret-1771314250","redirect_uri":"https://example.com/facebook/callback","issuer_url":"https://issuer.example.com/facebook","active":true}
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: 29d94c29d659264c
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 354
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Provider dibuat","data":{"provider_id":4,"provider_name":"facebook","client_id":"facebook-client-1771314250","redirect_uri":"https://example.com/facebook/callback","issuer_url":"https://issuer.example.com/facebook","active":true,"created_at":"2026-02-17T14:44:10.691741+07:00","updated_at":"2026-02-17T14:44:10.691741+07:00"}}
+
+================================================================
+OPERATION: GET /oauth/providers
+REQUEST: GET http://localhost:8080/api/v1/oauth/providers
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: e9b2779de4bf94d4
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 1221
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List provider","data":[{"provider_id":1,"provider_name":"google","client_id":"google-client-id","redirect_uri":"https://api.leasingbdg.id/auth/google/callback","issuer_url":"https://accounts.google.com","active":true,"created_at":"2026-02-17T07:40:19.212762Z","updated_at":"2026-02-17T07:40:19.212762Z"},{"provider_id":2,"provider_name":"apple","client_id":"apple-client-id","redirect_uri":"https://api.leasingbdg.id/auth/apple/callback","issuer_url":"https://appleid.apple.com","active":true,"created_at":"2026-02-17T07:40:19.212762Z","updated_at":"2026-02-17T07:40:19.212762Z"},{"provider_id":3,"provider_name":"keycloak","client_id":"keycloak-client-1771314224","redirect_uri":"https://example.com/keycloak/callback-updated","issuer_url":"https://issuer.example.com/keycloak","active":true,"created_at":"2026-02-17T14:43:45.048516+07:00","updated_at":"2026-02-17T14:43:45.107258+07:00"},{"provider_id":4,"provider_name":"facebook","client_id":"facebook-client-1771314250","redirect_uri":"https://example.com/facebook/callback","issuer_url":"https://issuer.example.com/facebook","active":true,"created_at":"2026-02-17T14:44:10.691741+07:00","updated_at":"2026-02-17T14:44:10.691741+07:00"}]}
+
+================================================================
+OPERATION: PATCH /oauth/providers/{id}
+REQUEST: PATCH http://localhost:8080/api/v1/oauth/providers/4
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"redirect_uri":"https://example.com/facebook/callback-updated","active":true}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 9e9f4a6a3d9419a4
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 364
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Provider diupdate","data":{"provider_id":4,"provider_name":"facebook","client_id":"facebook-client-1771314250","redirect_uri":"https://example.com/facebook/callback-updated","issuer_url":"https://issuer.example.com/facebook","active":true,"created_at":"2026-02-17T14:44:10.691741+07:00","updated_at":"2026-02-17T14:44:10.750045+07:00"}}
+
+================================================================
+OPERATION: POST /oauth/link
+REQUEST: POST http://localhost:8080/api/v1/oauth/link
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"provider_id":4,"auth_code":"auth-code-1771314250","redirect_uri":"https://example.com/facebook/callback-updated"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: bd4b8d84ac52df55
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 59
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Link OAuth berhasil","data":{}}
+
+================================================================
+OPERATION: GET /masters/provinces
+REQUEST: GET http://localhost:8080/api/v1/masters/provinces
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: f30317da1b60c483
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 91
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List provinsi","data":[{"prov_id":1,"prov_name":"Jawa Barat"}]}
+
+================================================================
+OPERATION: GET /masters/kabupaten
+REQUEST: GET http://localhost:8080/api/v1/masters/kabupaten?prov_id=1
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 73a60ecaeac1106d
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 1555
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List kabupaten","data":[{"kab_id":1,"kab_name":"Kabupaten Bandung","prov_id":1},{"kab_id":2,"kab_name":"Kabupaten Bandung Barat","prov_id":1},{"kab_id":3,"kab_name":"Kabupaten Bekasi","prov_id":1},{"kab_id":4,"kab_name":"Kabupaten Bogor","prov_id":1},{"kab_id":5,"kab_name":"Kabupaten Ciamis","prov_id":1},{"kab_id":6,"kab_name":"Kabupaten Cianjur","prov_id":1},{"kab_id":7,"kab_name":"Kabupaten Cirebon","prov_id":1},{"kab_id":8,"kab_name":"Kabupaten Garut","prov_id":1},{"kab_id":9,"kab_name":"Kabupaten Indramayu","prov_id":1},{"kab_id":10,"kab_name":"Kabupaten Karawang","prov_id":1},{"kab_id":11,"kab_name":"Kabupaten Kuningan","prov_id":1},{"kab_id":12,"kab_name":"Kabupaten Majalengka","prov_id":1},{"kab_id":13,"kab_name":"Kabupaten Pangandaran","prov_id":1},{"kab_id":14,"kab_name":"Kabupaten Purwakarta","prov_id":1},{"kab_id":15,"kab_name":"Kabupaten Subang","prov_id":1},{"kab_id":16,"kab_name":"Kabupaten Sukabumi","prov_id":1},{"kab_id":17,"kab_name":"Kabupaten Sumedang","prov_id":1},{"kab_id":18,"kab_name":"Kabupaten Tasikmalaya","prov_id":1},{"kab_id":19,"kab_name":"Kota Bandung","prov_id":1},{"kab_id":20,"kab_name":"Kota Bekasi","prov_id":1},{"kab_id":21,"kab_name":"Kota Bogor","prov_id":1},{"kab_id":22,"kab_name":"Kota Cimahi","prov_id":1},{"kab_id":23,"kab_name":"Kota Cirebon","prov_id":1},{"kab_id":24,"kab_name":"Kota Depok","prov_id":1},{"kab_id":25,"kab_name":"Kota Sukabumi","prov_id":1},{"kab_id":26,"kab_name":"Kota Tasikmalaya","prov_id":1},{"kab_id":27,"kab_name":"Kota Banjar","prov_id":1}]}
+
+================================================================
+OPERATION: GET /masters/kecamatan
+REQUEST: GET http://localhost:8080/api/v1/masters/kecamatan?kab_id=1
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 54e2b514ba811eec
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 54
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List kecamatan","data":[]}
+
+================================================================
+OPERATION: GET /masters/kelurahan
+REQUEST: GET http://localhost:8080/api/v1/masters/kelurahan?kec_id=1
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 6dd724b361162c96
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 54
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List kelurahan","data":[]}
+
+================================================================
+OPERATION: POST /masters/locations
+REQUEST: POST http://localhost:8080/api/v1/masters/locations
+EXPECTED_STATUS_REGEX: 201
+AUTH: bearer-present
+REQUEST_BODY: {"street_address":"Jl. API Test 1771314250","postal_code":"40123","longitude":107.6191,"latitude":-6.9175,"kel_id":1}
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: 192c46c7ea3c5efa
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 184
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Lokasi dibuat","data":{"location_id":5,"street_address":"Jl. API Test 1771314250","postal_code":"40123","longitude":107.6191,"latitude":-6.9175,"kel_id":1}}
+
+================================================================
+OPERATION: GET /masters/locations/{id}
+REQUEST: GET http://localhost:8080/api/v1/masters/locations/5
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 79ee8001b6959b64
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 184
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Detail lokasi","data":{"location_id":5,"street_address":"Jl. API Test 1771314250","postal_code":"40123","longitude":107.6191,"latitude":-6.9175,"kel_id":1}}
+
+================================================================
+OPERATION: GET /masters/template-tasks
+REQUEST: GET http://localhost:8080/api/v1/masters/template-tasks
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 27596aa8f79dcccd
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Transfer-Encoding: chunked
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List template task","data":[{"teta_id":1,"teta_name":"Input Pengajuan \u0026 Unggah Dokumen","teta_role_id":3,"description":"Isi form pengajuan, unggah KTP, KK, slip gaji/foto usaha","sequence_no":1,"is_required":true,"created_at":"2026-02-17T07:40:19Z","updated_at":"2026-02-17T07:40:19Z"},{"teta_id":2,"teta_name":"Auto Scoring Awal \u0026 Pre-Approval","teta_role_id":2,"description":"Sistem cek SLIK OJK, DSR, duplikasi data","sequence_no":2,"is_required":true,"created_at":"2026-02-17T07:40:19Z","updated_at":"2026-02-17T07:40:19Z"},{"teta_id":3,"teta_name":"Survei Lapangan / Home Visit","teta_role_id":4,"description":"Kunjungi alamat, verifikasi, foto rumah, wawancara","sequence_no":3,"is_required":true,"created_at":"2026-02-17T07:40:19Z","updated_at":"2026-02-17T07:40:19Z"},{"teta_id":4,"teta_name":"Input Hasil Survei \u0026 Rekomendasi","teta_role_id":4,"description":"Upload hasil survei \u0026 dokumen pendukung ke sistem","sequence_no":4,"is_required":true,"created_at":"2026-02-17T07:40:19Z","updated_at":"2026-02-17T07:40:19Z"},{"teta_id":5,"teta_name":"Review \u0026 Approval Final (ACC/Reject)","teta_role_id":2,"description":"Analisis hasil survei + scoring, beri keputusan ACC","sequence_no":5,"is_required":true,"created_at":"2026-02-17T07:40:19Z","updated_at":"2026-02-17T07:40:19Z"},{"teta_id":6,"teta_name":"Akad \u0026 Tanda Tangan Kontrak","teta_role_id":3,"description":"Customer tanda tangan perjanjian, polis asuransi di dealer/cabang","sequence_no":6,"is_required":true,"created_at":"2026-02-17T07:40:19Z","updated_at":"2026-02-17T07:40:19Z"},{"teta_id":7,"teta_name":"Pembayaran DP + Biaya Awal","teta_role_id":6,"description":"Verifikasi pembayaran DP, admin, asuransi, fidusia","sequence_no":7,"is_required":true,"created_at":"2026-02-17T07:40:19Z","updated_at":"2026-02-17T07:40:19Z"},{"teta_id":8,"teta_name":"Proses PO \u0026 Pembelian Unit ke Dealer","teta_role_id":6,"description":"Leasing bayar ke dealer, terbitkan PO","sequence_no":8,"is_required":true,"created_at":"2026-02-17T07:40:19Z","updated_at":"2026-02-17T07:40:19Z"},{"teta_id":9,"teta_name":"Delivery Motor ke Rumah Customer","teta_role_id":3,"description":"Unit dikirim, serah terima + dokumen (STNK sementara)","sequence_no":9,"is_required":true,"created_at":"2026-02-17T07:40:19Z","updated_at":"2026-02-17T07:40:19Z"},{"teta_id":10,"teta_name":"Mulai Cicilan \u0026 Monitoring Pembayaran","teta_role_id":5,"description":"Generate schedule angsuran, follow up pembayaran bulanan","sequence_no":10,"is_required":true,"created_at":"2026-02-17T07:40:19Z","updated_at":"2026-02-17T07:40:19Z"},{"teta_id":11,"teta_name":"System Closed","teta_role_id":8,"description":"System automatically closed","sequence_no":11,"is_required":false,"created_at":"2026-02-17T07:40:19Z","updated_at":"2026-02-17T07:40:19Z"},{"teta_id":12,"teta_name":"API Template 1771314224","teta_role_id":3,"description":"generated by scripts/tests.sh","sequence_no":90,"is_required":false,"call_function":"noop","created_at":"2026-02-17T07:43:45Z","updated_at":"2026-02-17T07:43:45Z"}]}
+
+================================================================
+OPERATION: POST /masters/template-tasks
+REQUEST: POST http://localhost:8080/api/v1/masters/template-tasks
+EXPECTED_STATUS_REGEX: 201
+AUTH: bearer-present
+REQUEST_BODY: {"teta_name":"API Template 1771314250","teta_role_id":3,"description":"generated by scripts/tests.sh","sequence_no":90,"is_required":false,"call_function":"noop"}
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: 6486357f6b668c0e
+Date: Tue, 17 Feb 2026 07:44:10 GMT
+Content-Length: 305
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Template task dibuat","data":{"teta_id":13,"teta_name":"API Template 1771314250","teta_role_id":3,"description":"generated by scripts/tests.sh","sequence_no":90,"is_required":false,"call_function":"noop","created_at":"2026-02-17T07:44:10Z","updated_at":"2026-02-17T07:44:10Z"}}
+
+================================================================
+OPERATION: GET /masters/template-tasks/{id}/attributes
+REQUEST: GET http://localhost:8080/api/v1/masters/template-tasks/13/attributes
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: d16905c1109875a0
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 66
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List atribut template task","data":[]}
+
+================================================================
+OPERATION: POST /masters/template-tasks/{id}/attributes
+REQUEST: POST http://localhost:8080/api/v1/masters/template-tasks/13/attributes
+EXPECTED_STATUS_REGEX: 201
+AUTH: bearer-present
+REQUEST_BODY: {"tetat_name":"API Attr 1771314250","description":"attribute generated by scripts/tests.sh","is_required":false,"attribute_type":"text"}
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: f8e935b88a8444d8
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 276
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Atribut template task ditambahkan","data":{"tetat_id":10,"tetat_name":"API Attr 1771314250","tetat_teta_id":13,"description":"attribute generated by scripts/tests.sh","is_required":false,"attribute_type":"text","created_at":"2026-02-17T07:44:11Z"}}
+
+================================================================
+OPERATION: POST /files/presign
+REQUEST: POST http://localhost:8080/api/v1/files/presign
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"file_name":"contract-1771314250.pdf","file_type":"pdf","file_size":2048,"purpose":"contract_document"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: dca7bac866586faa
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 441
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Presigned URL berhasil dibuat","data":{"upload_url":"https://stub-storage.leasingbdg.id/upload/contract_document/11dc5d35b1ff0e0c6139c9f74270955c-contract-1771314250.pdf?signature=stub-signature\u0026expires=900","file_url":"https://cdn.leasingbdg.id/contract_document/11dc5d35b1ff0e0c6139c9f74270955c-contract-1771314250.pdf","method":"PUT","expires_in_seconds":900,"headers":{"Content-Type":"application/pdf"}}}
+
+================================================================
+OPERATION: GET /dealer/motor-types
+REQUEST: GET http://localhost:8080/api/v1/dealer/motor-types
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 819391b5038b6004
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 225
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List tipe motor","data":[{"moty_id":1,"moty_name":"Matic"},{"moty_id":2,"moty_name":"Sport"},{"moty_id":3,"moty_name":"Classic"},{"moty_id":4,"moty_name":"Bebek"},{"moty_id":5,"moty_name":"Maxi"}]}
+
+================================================================
+OPERATION: GET /dealer/motors
+REQUEST: GET http://localhost:8080/api/v1/dealer/motors?page=1&limit=10&status_unit=ready
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 55a9c2af9c5a37f1
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Transfer-Encoding: chunked
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List motor","data":[{"motor_id":1,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Hitam","nomor_rangka":"MH1JF41-001","nomor_mesin":"JF41E-001","cc_mesin":"109.5 cc","nomor_polisi":"D 1234 ABC","status_unit":"ready","harga_otr":18975000,"motor_moty_id":1,"created_at":"2026-02-17T07:40:19Z"},{"motor_id":2,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Merah","nomor_rangka":"MH1JF41-002","nomor_mesin":"JF41E-002","cc_mesin":"109.5 cc","nomor_polisi":"D 5678 DEF","status_unit":"ready","harga_otr":19775000,"motor_moty_id":1,"created_at":"2026-02-17T07:40:19Z"},{"motor_id":4,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Abu-abu","nomor_rangka":"MH1JF41-004","nomor_mesin":"JF41E-004","cc_mesin":"109.5 cc","nomor_polisi":"D 9012 GHI","status_unit":"ready","harga_otr":20075000,"motor_moty_id":1,"created_at":"2026-02-17T07:40:19Z"},{"motor_id":5,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Biru","nomor_rangka":"MH1JF50-001","nomor_mesin":"JF50E-001","cc_mesin":"110 cc","nomor_polisi":"D 3456 JKL","status_unit":"ready","harga_otr":20175000,"motor_moty_id":1,"created_at":"2026-02-17T07:40:19Z"},{"motor_id":6,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Hitam Metalik","nomor_rangka":"MH1JF50-002","nomor_mesin":"JF50E-002","cc_mesin":"110 cc","status_unit":"ready","harga_otr":23000000,"motor_moty_id":1,"created_at":"2026-02-17T07:40:19Z"},{"motor_id":7,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Merah Doff","nomor_rangka":"MH1JF60-001","nomor_mesin":"JF60E-001","cc_mesin":"124.8 cc","nomor_polisi":"D 7890 MNO","status_unit":"ready","harga_otr":23775000,"motor_moty_id":1,"created_at":"2026-02-17T07:40:19Z"},{"motor_id":9,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Putih","nomor_rangka":"MH1JF70-001","nomor_mesin":"JF70E-001","cc_mesin":"156.9 cc","status_unit":"ready","harga_otr":28050000,"motor_moty_id":1,"created_at":"2026-02-17T07:40:19Z"},{"motor_id":10,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Abu-abu","nomor_rangka":"MH1JF70-002","nomor_mesin":"JF70E-002","cc_mesin":"156.9 cc","nomor_polisi":"D 3344 STU","status_unit":"ready","harga_otr":31075000,"motor_moty_id":1,"created_at":"2026-02-17T07:40:19Z"},{"motor_id":11,"merk":"Honda","motor_type":"Classic","tahun":2026,"warna":"Krem","nomor_rangka":"MH1JF80-001","nomor_mesin":"JF80E-001","cc_mesin":"156.9 cc","status_unit":"ready","harga_otr":28900000,"motor_moty_id":3,"created_at":"2026-02-17T07:40:19Z"},{"motor_id":12,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Hitam","nomor_rangka":"MH1JF90-001","nomor_mesin":"JF90E-001","cc_mesin":"156.9 cc","nomor_polisi":"D 5566 VWX","status_unit":"ready","harga_otr":37459000,"motor_moty_id":1,"created_at":"2026-02-17T07:40:19Z"}],"meta":{"limit":10,"page":1,"total":11,"total_pages":2}}
+
+================================================================
+OPERATION: POST /dealer/motors
+REQUEST: POST http://localhost:8080/api/v1/dealer/motors
+EXPECTED_STATUS_REGEX: 201
+AUTH: bearer-present
+REQUEST_BODY: {"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Hitam","nomor_rangka":"API-RANGKA-1771314250-12464","nomor_mesin":"API-MESIN-1771314250-8549","cc_mesin":"124.8 cc","status_unit":"ready","harga_otr":25000000,"motor_moty_id":1}
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: 25e2cdf1419595d2
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 336
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Motor dibuat","data":{"motor_id":15,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Hitam","nomor_rangka":"API-RANGKA-1771314250-12464","nomor_mesin":"API-MESIN-1771314250-8549","cc_mesin":"124.8 cc","status_unit":"ready","harga_otr":25000000,"motor_moty_id":1,"created_at":"2026-02-17T07:44:11Z"}}
+
+================================================================
+OPERATION: GET /dealer/motors/{id}
+REQUEST: GET http://localhost:8080/api/v1/dealer/motors/15
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 751de86ad01c5be3
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 348
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Detail motor","data":{"motor_id":15,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Hitam","nomor_rangka":"API-RANGKA-1771314250-12464","nomor_mesin":"API-MESIN-1771314250-8549","cc_mesin":"124.8 cc","status_unit":"ready","harga_otr":25000000,"motor_moty_id":1,"created_at":"2026-02-17T07:44:11Z","assets":[]}}
+
+================================================================
+OPERATION: PATCH /dealer/motors/{id}
+REQUEST: PATCH http://localhost:8080/api/v1/dealer/motors/15
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"warna":"Merah","harga_otr":25250000}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: e23871a21ad16e58
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 338
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Motor diupdate","data":{"motor_id":15,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Merah","nomor_rangka":"API-RANGKA-1771314250-12464","nomor_mesin":"API-MESIN-1771314250-8549","cc_mesin":"124.8 cc","status_unit":"ready","harga_otr":25250000,"motor_moty_id":1,"created_at":"2026-02-17T07:44:11Z"}}
+
+================================================================
+OPERATION: POST /dealer/motors/{id}/assets
+REQUEST: POST http://localhost:8080/api/v1/dealer/motors/15/assets
+EXPECTED_STATUS_REGEX: 201
+AUTH: bearer-present
+REQUEST_BODY: {"file_name":"asset-1771314250.jpg","file_size":123456,"file_type":"jpg","file_url":"https://example.com/assets/1771314250.jpg"}
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: 52eac37020da77bc
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 245
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Asset dibuat","data":{"moas_id":7,"file_name":"asset-1771314250.jpg","file_size":123456,"file_type":"jpg","file_url":"https://example.com/assets/1771314250.jpg","moas_motor_id":15,"created_at":"2026-02-17T07:44:11Z"}}
+
+================================================================
+OPERATION: POST /dealer/customers
+REQUEST: POST http://localhost:8080/api/v1/dealer/customers
+EXPECTED_STATUS_REGEX: 201
+AUTH: bearer-present
+REQUEST_BODY: {"nik":"0000001771314250","nama_lengkap":"Customer API 1771314250","tanggal_lahir":"1992-01-01","no_hp":"+62877771314250","email":"customer-1771314250@example.com","pekerjaan":"Karyawan","perusahaan":"PT API","salary":12000000,"location_id":5}
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: 9d461adaa8811bc7
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 394
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Customer dibuat","data":{"customer_id":4,"nik":"0000001771314250","nama_lengkap":"Customer API 1771314250","tanggal_lahir":"1992-01-01T00:00:00Z","no_hp":"+62877771314250","email":"customer-1771314250@example.com","pekerjaan":"Karyawan","perusahaan":"PT API","salary":12000000,"location_id":5,"created_at":"2026-02-17T07:44:11Z","updated_at":"2026-02-17T07:44:11Z"}}
+
+================================================================
+OPERATION: GET /dealer/customers/{id}
+REQUEST: GET http://localhost:8080/api/v1/dealer/customers/4
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 913b35c1c1b3cd14
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 394
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Detail customer","data":{"customer_id":4,"nik":"0000001771314250","nama_lengkap":"Customer API 1771314250","tanggal_lahir":"1992-01-01T00:00:00Z","no_hp":"+62877771314250","email":"customer-1771314250@example.com","pekerjaan":"Karyawan","perusahaan":"PT API","salary":12000000,"location_id":5,"created_at":"2026-02-17T07:44:11Z","updated_at":"2026-02-17T07:44:11Z"}}
+
+================================================================
+OPERATION: GET /leasing/products
+REQUEST: GET http://localhost:8080/api/v1/leasing/products?page=1&limit=10
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 712e3bcffa4cfe1d
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 1278
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List product leasing","data":[{"product_id":1,"kode_produk":"DP-RINGAN-24","nama_produk":"DP Ringan 24 Bulan","tenor_bulan":24,"dp_persen_min":10,"dp_persen_max":20,"bunga_flat":1.2,"admin_fee":350000,"asuransi":true,"created_at":"2026-02-17T07:40:19Z"},{"product_id":2,"kode_produk":"SUPER-KILAT-12","nama_produk":"Super Kilat 12 Bulan","tenor_bulan":12,"dp_persen_min":25,"dp_persen_max":40,"bunga_flat":1,"admin_fee":500000,"asuransi":true,"created_at":"2026-02-17T07:40:19Z"},{"product_id":3,"kode_produk":"BEBAS-1TH-36","nama_produk":"Bebas Angsuran 1 Tahun Pertama (36 bln)","tenor_bulan":36,"dp_persen_min":15,"dp_persen_max":30,"bunga_flat":1.15,"admin_fee":400000,"asuransi":true,"created_at":"2026-02-17T07:40:19Z"},{"product_id":4,"kode_produk":"STANDAR-48","nama_produk":"Standar Tenor Panjang 48 Bulan","tenor_bulan":48,"dp_persen_min":20,"dp_persen_max":35,"bunga_flat":1.3,"admin_fee":300000,"asuransi":true,"created_at":"2026-02-17T07:40:19Z"},{"product_id":5,"kode_produk":"LOW-DP-36","nama_produk":"Low DP Mulai 500rb (promo Beat)","tenor_bulan":36,"dp_persen_min":5,"dp_persen_max":15,"bunga_flat":1.25,"admin_fee":450000,"asuransi":true,"created_at":"2026-02-17T07:40:19Z"}],"meta":{"limit":10,"page":1,"total":5,"total_pages":1}}
+
+================================================================
+OPERATION: POST /leasing/simulations
+REQUEST: POST http://localhost:8080/api/v1/leasing/simulations
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"motor_id":15,"product_id":1,"dp_dibayar":3750000,"tenor_override":24}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: dbf301a97a137f31
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 240
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Hasil simulasi","data":{"nilai_kendaraan":25250000,"dp_dibayar":3750000,"dp_persen":14.85,"pokok_pinjaman":21500000,"margin_total":516000,"total_pinjaman":22016000,"cicilan_per_bulan":917333.33,"tenor_bulan":24}}
+
+================================================================
+OPERATION: POST /leasing/contracts
+REQUEST: POST http://localhost:8080/api/v1/leasing/contracts
+EXPECTED_STATUS_REGEX: 201
+AUTH: bearer-present
+REQUEST_BODY: {"customer_id":4,"motor_id":15,"product_id":1,"request_date":"2026-02-17","tenor_bulan":24,"nilai_kendaraan":0,"dp_dibayar":3750000}
+EXTRA_HEADERS: Idempotency-Key: idem-1771314250-contract-18967
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: cdbf1a8f9bff9a78
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 427
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Kontrak dibuat","data":{"contract_id":2,"contract_number":"CTR-20260217-00002","request_date":"2026-02-17T00:00:00Z","tenor_bulan":24,"nilai_kendaraan":25250000,"dp_dibayar":3750000,"pokok_pinjaman":21500000,"total_pinjaman":22016000,"cicilan_per_bulan":917333.33,"status":"draft","created_at":"2026-02-17T07:44:11Z","updated_at":"2026-02-17T07:44:11Z","customer_id":4,"motor_id":15,"product_id":1}}
+
+================================================================
+OPERATION: GET /leasing/contracts/{id}
+REQUEST: GET http://localhost:8080/api/v1/leasing/contracts/2
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: edd5f3fefda653bb
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 1325
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Detail kontrak","data":{"contract_id":2,"contract_number":"CTR-20260217-00002","request_date":"2026-02-17T00:00:00Z","tenor_bulan":24,"nilai_kendaraan":25250000,"dp_dibayar":3750000,"pokok_pinjaman":21500000,"total_pinjaman":22016000,"cicilan_per_bulan":917333.33,"status":"draft","created_at":"2026-02-17T07:44:11Z","updated_at":"2026-02-17T07:44:11Z","customer_id":4,"motor_id":15,"product_id":1,"customer":{"customer_id":4,"nik":"0000001771314250","nama_lengkap":"Customer API 1771314250","tanggal_lahir":"1992-01-01T00:00:00Z","no_hp":"+62877771314250","email":"customer-1771314250@example.com","pekerjaan":"Karyawan","perusahaan":"PT API","salary":12000000,"location_id":5,"created_at":"2026-02-17T07:44:11Z","updated_at":"2026-02-17T07:44:11Z"},"motor":{"motor_id":15,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Merah","nomor_rangka":"API-RANGKA-1771314250-12464","nomor_mesin":"API-MESIN-1771314250-8549","cc_mesin":"124.8 cc","status_unit":"booked","harga_otr":25250000,"motor_moty_id":1,"created_at":"2026-02-17T07:44:11Z"},"product":{"product_id":1,"kode_produk":"DP-RINGAN-24","nama_produk":"DP Ringan 24 Bulan","tenor_bulan":24,"dp_persen_min":10,"dp_persen_max":20,"bunga_flat":1.2,"admin_fee":350000,"asuransi":true,"created_at":"2026-02-17T07:40:19Z"},"documents":[]}}
+
+================================================================
+OPERATION: PATCH /leasing/contracts/{id}
+REQUEST: PATCH http://localhost:8080/api/v1/leasing/contracts/2
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"dp_dibayar":3800000,"notes":"edit draft by scripts/tests.sh"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 8c3d5c5da04599b3
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 447
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Pengajuan kontrak berhasil diperbarui","data":{"contract_id":2,"contract_number":"CTR-20260217-00002","request_date":"2026-02-17T00:00:00Z","tenor_bulan":24,"nilai_kendaraan":25250000,"dp_dibayar":3800000,"pokok_pinjaman":21450000,"total_pinjaman":21964800,"cicilan_per_bulan":915200,"status":"draft","created_at":"2026-02-17T07:44:11Z","updated_at":"2026-02-17T07:44:11Z","customer_id":4,"motor_id":15,"product_id":1}}
+
+================================================================
+OPERATION: POST /leasing/contracts/{id}/scoring
+REQUEST: POST http://localhost:8080/api/v1/leasing/contracts/2/scoring
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"force_decision":"pre_approved","notes":"forced by scripts/tests.sh"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: a3e98881da19f918
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 261
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Hasil scoring stub","data":{"contract_id":2,"decision":"pre_approved","score":623,"reasons":["stub scoring executed","dp 15.05% within 10.00%-20.00%","tenor 24 bulan","decision overridden by force_decision"],"source":"stub_service"}}
+
+================================================================
+OPERATION: PATCH /leasing/contracts/{id}/status
+REQUEST: PATCH http://localhost:8080/api/v1/leasing/contracts/2/status
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"status":"approved","reason":"approved by scripts/tests.sh"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 9438ca2b3cb528b3
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 437
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Status kontrak terupdate","data":{"contract_id":2,"contract_number":"CTR-20260217-00002","request_date":"2026-02-17T00:00:00Z","tenor_bulan":24,"nilai_kendaraan":25250000,"dp_dibayar":3800000,"pokok_pinjaman":21450000,"total_pinjaman":21964800,"cicilan_per_bulan":915200,"status":"approved","created_at":"2026-02-17T07:44:11Z","updated_at":"2026-02-17T07:44:11Z","customer_id":4,"motor_id":15,"product_id":1}}
+
+================================================================
+OPERATION: PATCH /leasing/contracts/{id}/status
+REQUEST: PATCH http://localhost:8080/api/v1/leasing/contracts/2/status
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"status":"active","reason":"activated by scripts/tests.sh"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: df4a68d75f1cb410
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 518
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Status kontrak terupdate","data":{"contract_id":2,"contract_number":"CTR-20260217-00002","request_date":"2026-02-17T00:00:00Z","tanggal_akad":"2026-02-17T00:00:00Z","tanggal_mulai_cicil":"2026-03-17T00:00:00Z","tenor_bulan":24,"nilai_kendaraan":25250000,"dp_dibayar":3800000,"pokok_pinjaman":21450000,"total_pinjaman":21964800,"cicilan_per_bulan":915200,"status":"active","created_at":"2026-02-17T07:44:11Z","updated_at":"2026-02-17T07:44:11Z","customer_id":4,"motor_id":15,"product_id":1}}
+
+================================================================
+OPERATION: POST /leasing/contracts/{id}/documents
+REQUEST: POST http://localhost:8080/api/v1/leasing/contracts/2/documents
+EXPECTED_STATUS_REGEX: 201
+AUTH: bearer-present
+REQUEST_BODY: {"file_name":"contract-doc-1771314250.pdf","file_size":10240,"file_type":"pdf","file_url":"https://example.com/contracts/1771314250.pdf"}
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: 1200c922919f825d
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 266
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Dokumen kontrak ditambahkan","data":{"ldoc_id":2,"file_name":"contract-doc-1771314250.pdf","file_size":10240,"file_type":"pdf","file_url":"https://example.com/contracts/1771314250.pdf","contract_id":2,"created_at":"2026-02-17T07:44:11Z"}}
+
+================================================================
+OPERATION: GET /leasing/contracts/{id}/tasks
+REQUEST: GET http://localhost:8080/api/v1/leasing/contracts/2/tasks
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 456adebd84a226ad
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Transfer-Encoding: chunked
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Daftar task kontrak","data":[{"task_id":12,"task_name":"Input Pengajuan \u0026 Unggah Dokumen","status":"inprogress","contract_id":2,"role_id":3,"created_at":"2026-02-17T07:44:11Z","sequence_no":1,"attributes":[{"tasa_id":10,"tasa_name":"Upload KTP","tasa_status":"pending","tasa_task_id":12,"created_at":"2026-02-17T07:44:11Z"},{"tasa_id":11,"tasa_name":"Upload KK","tasa_status":"pending","tasa_task_id":12,"created_at":"2026-02-17T07:44:11Z"},{"tasa_id":12,"tasa_name":"Slip Gaji / Bukti Penghasilan","tasa_status":"pending","tasa_task_id":12,"created_at":"2026-02-17T07:44:11Z"}]},{"task_id":13,"task_name":"Auto Scoring Awal \u0026 Pre-Approval","status":"inprogress","contract_id":2,"role_id":2,"created_at":"2026-02-17T07:44:11Z","sequence_no":2,"attributes":[]},{"task_id":14,"task_name":"Survei Lapangan / Home Visit","status":"inprogress","contract_id":2,"role_id":4,"created_at":"2026-02-17T07:44:11Z","sequence_no":3,"attributes":[{"tasa_id":13,"tasa_name":"Foto Rumah Depan \u0026 Sekitar","tasa_status":"pending","tasa_task_id":14,"created_at":"2026-02-17T07:44:11Z"},{"tasa_id":14,"tasa_name":"Foto Selfie + KTP di Lokasi","tasa_status":"pending","tasa_task_id":14,"created_at":"2026-02-17T07:44:11Z"},{"tasa_id":15,"tasa_name":"Catatan Wawancara","tasa_status":"pending","tasa_task_id":14,"created_at":"2026-02-17T07:44:11Z"}]},{"task_id":15,"task_name":"Input Hasil Survei \u0026 Rekomendasi","status":"inprogress","contract_id":2,"role_id":4,"created_at":"2026-02-17T07:44:11Z","sequence_no":4,"attributes":[]},{"task_id":16,"task_name":"Review \u0026 Approval Final (ACC/Reject)","status":"inprogress","contract_id":2,"role_id":2,"created_at":"2026-02-17T07:44:11Z","sequence_no":5,"attributes":[]},{"task_id":17,"task_name":"Akad \u0026 Tanda Tangan Kontrak","status":"inprogress","contract_id":2,"role_id":3,"created_at":"2026-02-17T07:44:11Z","sequence_no":6,"attributes":[{"tasa_id":16,"tasa_name":"Tanda Tangan Digital / Fisik","tasa_status":"pending","tasa_task_id":17,"created_at":"2026-02-17T07:44:11Z"}]},{"task_id":18,"task_name":"Pembayaran DP + Biaya Awal","status":"inprogress","contract_id":2,"role_id":6,"created_at":"2026-02-17T07:44:11Z","sequence_no":7,"attributes":[]},{"task_id":19,"task_name":"Proses PO \u0026 Pembelian Unit ke Dealer","status":"inprogress","contract_id":2,"role_id":6,"created_at":"2026-02-17T07:44:11Z","sequence_no":8,"attributes":[]},{"task_id":20,"task_name":"Delivery Motor ke Rumah Customer","status":"inprogress","contract_id":2,"role_id":3,"created_at":"2026-02-17T07:44:11Z","sequence_no":9,"attributes":[{"tasa_id":17,"tasa_name":"Foto Serah Terima Unit","tasa_status":"pending","tasa_task_id":20,"created_at":"2026-02-17T07:44:11Z"}]},{"task_id":21,"task_name":"Mulai Cicilan \u0026 Monitoring Pembayaran","status":"inprogress","contract_id":2,"role_id":5,"created_at":"2026-02-17T07:44:11Z","sequence_no":10,"attributes":[]},{"task_id":22,"task_name":"System Closed","status":"inprogress","contract_id":2,"role_id":8,"created_at":"2026-02-17T07:44:11Z","sequence_no":11,"attributes":[]}]}
+
+================================================================
+OPERATION: PATCH /leasing/tasks/{task_id}
+REQUEST: PATCH http://localhost:8080/api/v1/leasing/tasks/12
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"status":"completed","actual_startdate":"2026-02-17","actual_enddate":"2026-02-17","call_function":"manual_complete"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 34ce076269f1eb02
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 334
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Task diupdate","data":{"task_id":12,"task_name":"Input Pengajuan \u0026 Unggah Dokumen","actual_startdate":"2026-02-17T00:00:00Z","actual_enddate":"2026-02-17T00:00:00Z","status":"completed","contract_id":2,"role_id":3,"created_at":"2026-02-17T07:44:11Z","sequence_no":1,"call_function":"manual_complete"}}
+
+================================================================
+OPERATION: POST /leasing/tasks/{task_id}/attributes
+REQUEST: POST http://localhost:8080/api/v1/leasing/tasks/12/attributes
+EXPECTED_STATUS_REGEX: 201
+AUTH: bearer-present
+REQUEST_BODY: {"tasa_name":"Evidence 1771314250","tasa_value":"Uploaded by scripts/tests.sh","tasa_status":"completed"}
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: 48b5fdef568beee7
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 234
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Atribut task ditambahkan","data":{"tasa_id":18,"tasa_name":"Evidence 1771314250","tasa_value":"Uploaded by scripts/tests.sh","tasa_status":"completed","tasa_task_id":12,"created_at":"2026-02-17T07:44:11Z"}}
+
+================================================================
+OPERATION: POST /finance/contracts/{id}/schedules/generate
+REQUEST: POST http://localhost:8080/api/v1/finance/contracts/2/schedules/generate
+EXPECTED_STATUS_REGEX: 201|200
+AUTH: bearer-present
+REQUEST_BODY: {"start_date":"2026-02-17"}
+EXTRA_HEADERS: Idempotency-Key: idem-1771314250-schedule-32538
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: 22c06c37546ea337
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Transfer-Encoding: chunked
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Schedule berhasil digenerate","data":[{"schedule_id":25,"angsuran_ke":1,"jatuh_tempo":"2026-02-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":26,"angsuran_ke":2,"jatuh_tempo":"2026-03-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":27,"angsuran_ke":3,"jatuh_tempo":"2026-04-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":28,"angsuran_ke":4,"jatuh_tempo":"2026-05-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":29,"angsuran_ke":5,"jatuh_tempo":"2026-06-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":30,"angsuran_ke":6,"jatuh_tempo":"2026-07-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":31,"angsuran_ke":7,"jatuh_tempo":"2026-08-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":32,"angsuran_ke":8,"jatuh_tempo":"2026-09-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":33,"angsuran_ke":9,"jatuh_tempo":"2026-10-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":34,"angsuran_ke":10,"jatuh_tempo":"2026-11-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":35,"angsuran_ke":11,"jatuh_tempo":"2026-12-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":36,"angsuran_ke":12,"jatuh_tempo":"2027-01-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":37,"angsuran_ke":13,"jatuh_tempo":"2027-02-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":38,"angsuran_ke":14,"jatuh_tempo":"2027-03-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":39,"angsuran_ke":15,"jatuh_tempo":"2027-04-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":40,"angsuran_ke":16,"jatuh_tempo":"2027-05-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":41,"angsuran_ke":17,"jatuh_tempo":"2027-06-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":42,"angsuran_ke":18,"jatuh_tempo":"2027-07-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":43,"angsuran_ke":19,"jatuh_tempo":"2027-08-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":44,"angsuran_ke":20,"jatuh_tempo":"2027-09-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":45,"angsuran_ke":21,"jatuh_tempo":"2027-10-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":46,"angsuran_ke":22,"jatuh_tempo":"2027-11-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":47,"angsuran_ke":23,"jatuh_tempo":"2027-12-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":48,"angsuran_ke":24,"jatuh_tempo":"2028-01-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"}]}
+
+================================================================
+OPERATION: GET /finance/contracts/{id}/schedules
+REQUEST: GET http://localhost:8080/api/v1/finance/contracts/2/schedules
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 7af92f96c69569c7
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Transfer-Encoding: chunked
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List jadwal bayar","data":[{"schedule_id":25,"angsuran_ke":1,"jatuh_tempo":"2026-02-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":26,"angsuran_ke":2,"jatuh_tempo":"2026-03-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":27,"angsuran_ke":3,"jatuh_tempo":"2026-04-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":28,"angsuran_ke":4,"jatuh_tempo":"2026-05-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":29,"angsuran_ke":5,"jatuh_tempo":"2026-06-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":30,"angsuran_ke":6,"jatuh_tempo":"2026-07-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":31,"angsuran_ke":7,"jatuh_tempo":"2026-08-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":32,"angsuran_ke":8,"jatuh_tempo":"2026-09-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":33,"angsuran_ke":9,"jatuh_tempo":"2026-10-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":34,"angsuran_ke":10,"jatuh_tempo":"2026-11-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":35,"angsuran_ke":11,"jatuh_tempo":"2026-12-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":36,"angsuran_ke":12,"jatuh_tempo":"2027-01-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":37,"angsuran_ke":13,"jatuh_tempo":"2027-02-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":38,"angsuran_ke":14,"jatuh_tempo":"2027-03-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":39,"angsuran_ke":15,"jatuh_tempo":"2027-04-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":40,"angsuran_ke":16,"jatuh_tempo":"2027-05-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":41,"angsuran_ke":17,"jatuh_tempo":"2027-06-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":42,"angsuran_ke":18,"jatuh_tempo":"2027-07-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":43,"angsuran_ke":19,"jatuh_tempo":"2027-08-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":44,"angsuran_ke":20,"jatuh_tempo":"2027-09-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":45,"angsuran_ke":21,"jatuh_tempo":"2027-10-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":46,"angsuran_ke":22,"jatuh_tempo":"2027-11-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":47,"angsuran_ke":23,"jatuh_tempo":"2027-12-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"},{"schedule_id":48,"angsuran_ke":24,"jatuh_tempo":"2028-01-17T00:00:00Z","pokok":893750,"margin":21450,"total_tagihan":915200,"status_pembayaran":"unpaid","contract_id":2,"created_at":"2026-02-17T07:44:11Z"}]}
+
+================================================================
+OPERATION: POST /finance/payments
+REQUEST: POST http://localhost:8080/api/v1/finance/payments
+EXPECTED_STATUS_REGEX: 201|200
+AUTH: bearer-present
+REQUEST_BODY: {"nomor_bukti":"BKT-1771314250-6000","jumlah_bayar":915200,"tanggal_bayar":"2026-02-17","metode_pembayaran":"transfer","provider":"BCA","contract_id":2,"schedule_id":25}
+EXTRA_HEADERS: Idempotency-Key: idem-1771314250-payment-28421
+CURL_EXIT: 0
+HTTP_STATUS: 201
+--- RESPONSE_HEADERS ---
+HTTP/1.1 201 Created
+Content-Type: application/json
+X-Request-Id: e2094f236ba11ecb
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 287
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Pembayaran tercatat","data":{"payment_id":2,"nomor_bukti":"BKT-1771314250-6000","jumlah_bayar":915200,"tanggal_bayar":"2026-02-17T00:00:00Z","metode_pembayaran":"transfer","provider":"BCA","contract_id":2,"schedule_id":25,"created_at":"2026-02-17T07:44:11Z"}}
+
+================================================================
+OPERATION: GET /finance/contracts/{id}/payments
+REQUEST: GET http://localhost:8080/api/v1/finance/contracts/2/payments
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: bd35cef5da762cb3
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 285
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List pembayaran","data":[{"payment_id":2,"nomor_bukti":"BKT-1771314250-6000","jumlah_bayar":915200,"tanggal_bayar":"2026-02-17T00:00:00Z","metode_pembayaran":"transfer","provider":"BCA","contract_id":2,"schedule_id":25,"created_at":"2026-02-17T07:44:11Z"}]}
+
+================================================================
+OPERATION: GET /inbox/contracts
+REQUEST: GET http://localhost:8080/api/v1/inbox/contracts?tab=progress&role=ADMIN_CABANG&page=1&limit=20
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: e83fd88687f3312c
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 606
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"List inbox kontrak","data":[{"contract_id":2,"contract_number":"CTR-20260217-00002","customer_name":"Customer API 1771314250","motor_name":"Honda Matic 2026","request_date":"2026-02-17T00:00:00Z","status":"active","current_task_name":"Auto Scoring Awal \u0026 Pre-Approval"},{"contract_id":1,"contract_number":"CTR-20260217-00001","customer_name":"Customer API 1771314224","motor_name":"Honda Matic 2026","request_date":"2026-02-17T00:00:00Z","status":"active","current_task_name":"Auto Scoring Awal \u0026 Pre-Approval"}],"meta":{"limit":20,"page":1,"total":2,"total_pages":1}}
+
+================================================================
+OPERATION: GET /inbox/contracts/{id}/progress
+REQUEST: GET http://localhost:8080/api/v1/inbox/contracts/2/progress
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 47610a138958a041
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Transfer-Encoding: chunked
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Progress kontrak","data":{"contract":{"contract_id":2,"contract_number":"CTR-20260217-00002","request_date":"2026-02-17T00:00:00Z","tanggal_akad":"2026-02-17T00:00:00Z","tanggal_mulai_cicil":"2026-03-17T00:00:00Z","tenor_bulan":24,"nilai_kendaraan":25250000,"dp_dibayar":3800000,"pokok_pinjaman":21450000,"total_pinjaman":21964800,"cicilan_per_bulan":915200,"status":"active","customer_id":4,"motor_id":15,"product_id":1,"created_at":"2026-02-17T07:44:11Z","updated_at":"2026-02-17T07:44:11Z"},"customer":{"customer_id":4,"nik":"0000001771314250","nama_lengkap":"Customer API 1771314250","tanggal_lahir":"1992-01-01T00:00:00Z","no_hp":"+62877771314250","email":"customer-1771314250@example.com","pekerjaan":"Karyawan","perusahaan":"PT API","salary":12000000,"location_id":5,"created_at":"2026-02-17T07:44:11Z","updated_at":"2026-02-17T07:44:11Z"},"motor":{"motor_id":15,"merk":"Honda","motor_type":"Matic","tahun":2026,"warna":"Merah","nomor_rangka":"API-RANGKA-1771314250-12464","nomor_mesin":"API-MESIN-1771314250-8549","cc_mesin":"124.8 cc","status_unit":"leased","harga_otr":25250000,"motor_moty_id":1,"created_at":"2026-02-17T07:44:11Z"},"product":{"product_id":1,"kode_produk":"DP-RINGAN-24","nama_produk":"DP Ringan 24 Bulan","tenor_bulan":24,"dp_persen_min":10,"dp_persen_max":20,"bunga_flat":1.2,"admin_fee":350000,"asuransi":true,"created_at":"2026-02-17T07:40:19Z"},"tasks":[{"task_id":12,"task_name":"Input Pengajuan \u0026 Unggah Dokumen","actual_startdate":"2026-02-17T00:00:00Z","actual_enddate":"2026-02-17T00:00:00Z","status":"completed","contract_id":2,"role_id":3,"sequence_no":1,"call_function":"manual_complete","created_at":"2026-02-17T07:44:11Z"},{"task_id":13,"task_name":"Auto Scoring Awal \u0026 Pre-Approval","status":"inprogress","contract_id":2,"role_id":2,"sequence_no":2,"created_at":"2026-02-17T07:44:11Z"},{"task_id":14,"task_name":"Survei Lapangan / Home Visit","status":"inprogress","contract_id":2,"role_id":4,"sequence_no":3,"created_at":"2026-02-17T07:44:11Z"},{"task_id":15,"task_name":"Input Hasil Survei \u0026 Rekomendasi","status":"inprogress","contract_id":2,"role_id":4,"sequence_no":4,"created_at":"2026-02-17T07:44:11Z"},{"task_id":16,"task_name":"Review \u0026 Approval Final (ACC/Reject)","status":"inprogress","contract_id":2,"role_id":2,"sequence_no":5,"created_at":"2026-02-17T07:44:11Z"},{"task_id":17,"task_name":"Akad \u0026 Tanda Tangan Kontrak","status":"inprogress","contract_id":2,"role_id":3,"sequence_no":6,"created_at":"2026-02-17T07:44:11Z"},{"task_id":18,"task_name":"Pembayaran DP + Biaya Awal","status":"inprogress","contract_id":2,"role_id":6,"sequence_no":7,"created_at":"2026-02-17T07:44:11Z"},{"task_id":19,"task_name":"Proses PO \u0026 Pembelian Unit ke Dealer","status":"inprogress","contract_id":2,"role_id":6,"sequence_no":8,"created_at":"2026-02-17T07:44:11Z"},{"task_id":20,"task_name":"Delivery Motor ke Rumah Customer","status":"inprogress","contract_id":2,"role_id":3,"sequence_no":9,"created_at":"2026-02-17T07:44:11Z"},{"task_id":21,"task_name":"Mulai Cicilan \u0026 Monitoring Pembayaran","status":"inprogress","contract_id":2,"role_id":5,"sequence_no":10,"created_at":"2026-02-17T07:44:11Z"},{"task_id":22,"task_name":"System Closed","status":"inprogress","contract_id":2,"role_id":8,"sequence_no":11,"created_at":"2026-02-17T07:44:11Z"}]}}
+
+================================================================
+OPERATION: GET /dashboard/summary
+REQUEST: GET http://localhost:8080/api/v1/dashboard/summary
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 44a8d030cb9c45e4
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 186
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Ringkasan dashboard","data":{"total_contracts":2,"active_contracts":2,"overdue_contracts":0,"pending_tasks":2,"due_today":0,"total_collection_today":1830400}}
+
+================================================================
+OPERATION: POST /auth/logout
+REQUEST: POST http://localhost:8080/api/v1/auth/logout
+EXPECTED_STATUS_REGEX: 200
+AUTH: bearer-present
+REQUEST_BODY: {"refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImV4cCI6MTc3MTkxOTA1MCwicm9sZXMiOlsiU1VQRVJfQURNSU4iXSwicGVybWlzc2lvbnMiOlsiYXBwcm92ZV9jb250cmFjdCIsImNyZWF0ZV9jb250cmFjdCIsImNyZWF0ZV9zdXJ2ZXkiLCJleHBvcnRfcmVwb3J0IiwibWFuYWdlX29hdXRoIiwibWFuYWdlX3VzZXIiLCJyZWNvcmRfcGF5bWVudCIsInNlbmRfbm90aWYiLCJ2aWV3X2NvbnRyYWN0Iiwidmlld19kYXNoYm9hcmQiLCJ2aWV3X3BheW1lbnQiLCJ2aWV3X3N1cnZleSJdLCJ0eXAiOiJyZWZyZXNoIn0.Op-U8Gm4tXejntJXOPXQPyiCo1w5PAYwwFwssbVuVKE"}
+CURL_EXIT: 0
+HTTP_STATUS: 200
+--- RESPONSE_HEADERS ---
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-Id: 18632b547e702a8d
+Date: Tue, 17 Feb 2026 07:44:11 GMT
+Content-Length: 55
+
+--- RESPONSE_BODY ---
+{"success":true,"message":"Logout berhasil","data":{}}
+
+
+============================== SUMMARY ==============================
+Base URL      : http://localhost:8080/api/v1
+Log file      : /Users/hendra/Documents/learnGo/honda-api-v1/api-test.log
+Passed calls  : 60
+Failed calls  : 0
+Missing ops   : 0
+RESULT        : SUCCESS (all OpenAPI endpoints covered)

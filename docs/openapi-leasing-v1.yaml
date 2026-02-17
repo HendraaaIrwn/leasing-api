@@ -1,0 +1,3314 @@
+openapi: 3.0.3
+info:
+  title: Honda Leasing Motor API
+  version: 1.1.0-draft
+  description: |
+    API contract untuk aplikasi leasing motor berbasis PRD tanggal 2026-02-17.
+    Arsitektur implementasi backend mengikuti N-layer architecture.
+servers:
+  - url: https://api.leasingbdg.id/api/v1
+    description: Production
+  - url: https://staging-api.leasingbdg.id/api/v1
+    description: Staging
+  - url: http://localhost:8080/api/v1
+    description: Local
+security:
+  - bearerAuth: []
+tags:
+  - name: Auth
+  - name: Users
+  - name: RBAC
+  - name: OAuth
+  - name: Master Wilayah
+  - name: Dealer
+  - name: Leasing
+  - name: Finance
+  - name: Inbox
+  - name: Dashboard
+  - name: Storage
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login menggunakan phone/email + PIN/password
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login berhasil
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSuccessResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Refresh access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshTokenRequest'
+      responses:
+        '200':
+          description: Token baru diterbitkan
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefreshTokenResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Logout user (invalidate refresh token)
+      x-permissions: [authenticated]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogoutRequest'
+      responses:
+        '200':
+          description: Logout berhasil
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Ambil profil user login saat ini
+      x-permissions: [authenticated]
+      responses:
+        '200':
+          description: Profil user
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+
+  /me/contracts:
+    get:
+      tags: [Users]
+      summary: Daftar kontrak milik customer yang sedang login
+      x-permissions: [view_contract]
+      parameters:
+        - $ref: '#/components/parameters/PageQuery'
+        - $ref: '#/components/parameters/LimitQuery'
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/ContractStatusEnum'
+      responses:
+        '200':
+          description: List kontrak milik sendiri
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeContractListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /users:
+    post:
+      tags: [Users]
+      summary: Buat user baru
+      description: Role minimum untuk endpoint ini adalah SUPER_ADMIN atau ADMIN_CABANG.
+      x-permissions: [manage_user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserRequest'
+      responses:
+        '201':
+          description: User berhasil dibuat
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /users/{id}:
+    get:
+      tags: [Users]
+      summary: Ambil detail user
+      x-permissions: [manage_user]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Detail user
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+    patch:
+      tags: [Users]
+      summary: Update data user
+      x-permissions: [manage_user]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserRequest'
+      responses:
+        '200':
+          description: User berhasil diupdate
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /users/{id}/roles:
+    post:
+      tags: [Users]
+      summary: Assign role ke user
+      x-permissions: [manage_user]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignUserRolesRequest'
+      responses:
+        '200':
+          description: Role user terupdate
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRoleResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /roles:
+    get:
+      tags: [RBAC]
+      summary: Daftar role
+      x-permissions: [manage_user]
+      responses:
+        '200':
+          description: List role
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /permissions:
+    get:
+      tags: [RBAC]
+      summary: Daftar permission
+      x-permissions: [manage_user]
+      responses:
+        '200':
+          description: List permission
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PermissionListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /roles/{id}/permissions:
+    get:
+      tags: [RBAC]
+      summary: Ambil permission dari sebuah role
+      x-permissions: [manage_user]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Role permission
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolePermissionResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+    post:
+      tags: [RBAC]
+      summary: Set permission untuk role
+      x-permissions: [manage_user]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignRolePermissionsRequest'
+      responses:
+        '200':
+          description: Permission role terupdate
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolePermissionResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /oauth/providers:
+    get:
+      tags: [OAuth]
+      summary: Daftar OAuth provider
+      x-permissions: [manage_oauth]
+      responses:
+        '200':
+          description: List provider
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OAuthProviderListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+    post:
+      tags: [OAuth]
+      summary: Buat OAuth provider baru
+      x-permissions: [manage_oauth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOAuthProviderRequest'
+      responses:
+        '201':
+          description: Provider dibuat
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OAuthProviderResponse'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /oauth/providers/{id}:
+    patch:
+      tags: [OAuth]
+      summary: Update OAuth provider
+      x-permissions: [manage_oauth]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateOAuthProviderRequest'
+      responses:
+        '200':
+          description: Provider diupdate
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OAuthProviderResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /oauth/link:
+    post:
+      tags: [OAuth]
+      summary: Link akun user dengan OAuth provider
+      x-permissions: [manage_oauth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkOAuthRequest'
+      responses:
+        '200':
+          description: Link OAuth berhasil
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /masters/provinces:
+    get:
+      tags: [Master Wilayah]
+      summary: Daftar provinsi
+      x-permissions: [authenticated]
+      responses:
+        '200':
+          description: List provinsi
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProvinceListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /masters/kabupaten:
+    get:
+      tags: [Master Wilayah]
+      summary: Daftar kabupaten berdasarkan provinsi
+      x-permissions: [authenticated]
+      parameters:
+        - name: prov_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: List kabupaten
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KabupatenListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /masters/kecamatan:
+    get:
+      tags: [Master Wilayah]
+      summary: Daftar kecamatan berdasarkan kabupaten
+      x-permissions: [authenticated]
+      parameters:
+        - name: kab_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: List kecamatan
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KecamatanListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /masters/kelurahan:
+    get:
+      tags: [Master Wilayah]
+      summary: Daftar kelurahan berdasarkan kecamatan
+      x-permissions: [authenticated]
+      parameters:
+        - name: kec_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: List kelurahan
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KelurahanListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /masters/locations:
+    post:
+      tags: [Master Wilayah]
+      summary: Buat lokasi baru
+      x-permissions: [authenticated]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLocationRequest'
+      responses:
+        '201':
+          description: Lokasi dibuat
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /masters/locations/{id}:
+    get:
+      tags: [Master Wilayah]
+      summary: Ambil detail lokasi
+      x-permissions: [authenticated]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Detail lokasi
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /masters/template-tasks:
+    get:
+      tags: [Master Wilayah]
+      summary: Daftar template task leasing
+      x-permissions: [authenticated]
+      responses:
+        '200':
+          description: List template task
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TemplateTaskListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+    post:
+      tags: [Master Wilayah]
+      summary: Buat template task baru
+      x-permissions: [manage_user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTemplateTaskRequest'
+      responses:
+        '201':
+          description: Template task dibuat
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TemplateTaskResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /masters/template-tasks/{id}/attributes:
+    get:
+      tags: [Master Wilayah]
+      summary: Daftar atribut dari template task
+      x-permissions: [authenticated]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: List atribut template task
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TemplateTaskAttributeListResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+    post:
+      tags: [Master Wilayah]
+      summary: Tambah atribut pada template task
+      x-permissions: [manage_user]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTemplateTaskAttributeRequest'
+      responses:
+        '201':
+          description: Atribut template task ditambahkan
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TemplateTaskAttributeResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /files/presign:
+    post:
+      tags: [Storage]
+      summary: Buat presigned URL untuk upload file
+      x-permissions: [authenticated]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PresignFileRequest'
+      responses:
+        '200':
+          description: Presigned URL berhasil dibuat
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PresignFileResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /dealer/motor-types:
+    get:
+      tags: [Dealer]
+      summary: Daftar tipe motor
+      x-permissions: [authenticated]
+      responses:
+        '200':
+          description: List tipe motor
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotorTypeListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /dealer/motors:
+    get:
+      tags: [Dealer]
+      summary: Daftar motor dengan filter
+      x-permissions: [authenticated]
+      parameters:
+        - $ref: '#/components/parameters/PageQuery'
+        - $ref: '#/components/parameters/LimitQuery'
+        - name: q
+          in: query
+          schema:
+            type: string
+        - name: motor_type
+          in: query
+          schema:
+            $ref: '#/components/schemas/MotorTypeEnum'
+        - name: status_unit
+          in: query
+          schema:
+            $ref: '#/components/schemas/MotorStatusEnum'
+        - name: year
+          in: query
+          schema:
+            type: integer
+            minimum: 2000
+        - name: min_price
+          in: query
+          schema:
+            type: number
+            format: double
+        - name: max_price
+          in: query
+          schema:
+            type: number
+            format: double
+      responses:
+        '200':
+          description: List motor
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotorListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+    post:
+      tags: [Dealer]
+      summary: Tambah data motor
+      x-permissions: [manage_user]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMotorRequest'
+      responses:
+        '201':
+          description: Motor dibuat
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotorResponse'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /dealer/motors/{id}:
+    get:
+      tags: [Dealer]
+      summary: Detail motor
+      x-permissions: [authenticated]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Detail motor
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotorDetailResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+    patch:
+      tags: [Dealer]
+      summary: Update data motor
+      x-permissions: [manage_user]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMotorRequest'
+      responses:
+        '200':
+          description: Motor diupdate
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotorResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /dealer/motors/{id}/assets:
+    post:
+      tags: [Dealer]
+      summary: Tambah aset motor
+      x-permissions: [manage_user]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMotorAssetRequest'
+      responses:
+        '201':
+          description: Asset dibuat
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotorAssetResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /dealer/customers:
+    post:
+      tags: [Dealer]
+      summary: Buat customer
+      x-permissions: [create_contract]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCustomerRequest'
+      responses:
+        '201':
+          description: Customer dibuat
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerResponse'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /dealer/customers/{id}:
+    get:
+      tags: [Dealer]
+      summary: Detail customer
+      x-permissions: [view_contract]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Detail customer
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /leasing/products:
+    get:
+      tags: [Leasing]
+      summary: Daftar produk leasing
+      x-permissions: [authenticated]
+      parameters:
+        - $ref: '#/components/parameters/PageQuery'
+        - $ref: '#/components/parameters/LimitQuery'
+      responses:
+        '200':
+          description: List product leasing
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeasingProductListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /leasing/simulations:
+    post:
+      tags: [Leasing]
+      summary: Simulasi kredit
+      x-permissions: [create_contract]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationRequest'
+      responses:
+        '200':
+          description: Hasil simulasi
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimulationResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /leasing/contracts:
+    post:
+      tags: [Leasing]
+      summary: Buat kontrak leasing baru
+      x-permissions: [create_contract]
+      description: |
+        Saat kontrak dibuat, sistem wajib menyalin template task (`mst.template_tasks`)
+        ke `leasing.leasing_tasks` sesuai sequence.
+        Nilai finansial (`pokok_pinjaman`, `total_pinjaman`, `cicilan_per_bulan`) dihitung server-side.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateContractRequest'
+      responses:
+        '201':
+          description: Kontrak dibuat
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContractResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /leasing/contracts/{id}:
+    get:
+      tags: [Leasing]
+      summary: Detail kontrak leasing
+      x-permissions: [view_contract]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Detail kontrak
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContractDetailResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+    patch:
+      tags: [Leasing]
+      summary: Edit pengajuan kontrak (hanya status draft)
+      x-permissions: [view_contract]
+      description: |
+        Perubahan pengajuan hanya diizinkan ketika kontrak masih `draft`.
+        Nilai finansial tetap dihitung server-side setelah perubahan data.
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateContractApplicationRequest'
+      responses:
+        '200':
+          description: Pengajuan kontrak berhasil diperbarui
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContractResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /leasing/contracts/{id}/scoring:
+    post:
+      tags: [Leasing]
+      summary: Jalankan auto scoring (stub service MVP)
+      x-permissions: [view_contract]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScoringStubRequest'
+      responses:
+        '200':
+          description: Hasil scoring stub
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScoringStubResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /leasing/contracts/{id}/status:
+    patch:
+      tags: [Leasing]
+      summary: Ubah status kontrak leasing
+      x-permissions: [view_contract]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateContractStatusRequest'
+      responses:
+        '200':
+          description: Status kontrak terupdate
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContractResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /leasing/contracts/{id}/documents:
+    post:
+      tags: [Leasing]
+      summary: Upload metadata dokumen kontrak
+      x-permissions: [view_contract]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateContractDocumentRequest'
+      responses:
+        '201':
+          description: Dokumen kontrak ditambahkan
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContractDocumentResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /leasing/contracts/{id}/tasks:
+    get:
+      tags: [Leasing]
+      summary: Ambil task kontrak berdasarkan sequence
+      x-permissions: [view_contract]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Daftar task kontrak
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeasingTaskListResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /leasing/tasks/{task_id}:
+    patch:
+      tags: [Leasing]
+      summary: Update task leasing
+      x-permissions: [view_contract]
+      parameters:
+        - name: task_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateLeasingTaskRequest'
+      responses:
+        '200':
+          description: Task diupdate
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeasingTaskResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /leasing/tasks/{task_id}/attributes:
+    post:
+      tags: [Leasing]
+      summary: Tambah atribut/checklist task
+      x-permissions: [view_contract]
+      parameters:
+        - name: task_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTaskAttributeRequest'
+      responses:
+        '201':
+          description: Atribut task ditambahkan
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskAttributeResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /finance/contracts/{id}/schedules/generate:
+    post:
+      tags: [Finance]
+      summary: Generate jadwal angsuran kontrak
+      x-permissions: [record_payment]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerateScheduleRequest'
+      responses:
+        '201':
+          description: Schedule berhasil digenerate
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleListResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /finance/contracts/{id}/schedules:
+    get:
+      tags: [Finance]
+      summary: List jadwal angsuran kontrak
+      x-permissions: [view_payment]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: List jadwal bayar
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleListResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /finance/payments:
+    post:
+      tags: [Finance]
+      summary: Catat pembayaran (allocation oldest due first)
+      x-permissions: [record_payment]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentRequest'
+      responses:
+        '201':
+          description: Pembayaran tercatat
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /finance/contracts/{id}/payments:
+    get:
+      tags: [Finance]
+      summary: Riwayat pembayaran per kontrak
+      x-permissions: [view_payment]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: List pembayaran
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentListResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /inbox/contracts:
+    get:
+      tags: [Inbox]
+      summary: Inbox kontrak per role dan tab status
+      x-permissions: [view_contract]
+      parameters:
+        - $ref: '#/components/parameters/PageQuery'
+        - $ref: '#/components/parameters/LimitQuery'
+        - name: tab
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [request, progress, completed, pending, cancelled]
+        - name: role
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/RoleNameEnum'
+      responses:
+        '200':
+          description: List inbox kontrak
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InboxContractListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  /inbox/contracts/{id}/progress:
+    get:
+      tags: [Inbox]
+      summary: Progress kontrak (order summary + checklist)
+      x-permissions: [view_contract]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Detail progress kontrak
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContractProgressResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /dashboard/summary:
+    get:
+      tags: [Dashboard]
+      summary: Ringkasan dashboard berdasarkan role user
+      x-permissions: [view_dashboard]
+      responses:
+        '200':
+          description: Ringkasan dashboard
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/XRequestID'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardSummaryResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  headers:
+    XRequestID:
+      description: Correlation ID untuk trace request (selalu dipropagasikan oleh backend).
+      schema:
+        type: string
+
+  parameters:
+    IdPath:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+    IdempotencyKeyHeader:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Kunci unik request untuk mencegah duplikasi proses kritikal.
+      schema:
+        type: string
+        minLength: 8
+    PageQuery:
+      name: page
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    LimitQuery:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+
+  responses:
+    UnauthorizedError:
+      description: Unauthorized
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/XRequestID'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ForbiddenError:
+      description: Forbidden
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/XRequestID'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFoundError:
+      description: Data tidak ditemukan
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/XRequestID'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ValidationError:
+      description: Validasi gagal
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/XRequestID'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationErrorResponse'
+    ConflictError:
+      description: Conflict data unik
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/XRequestID'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    RoleNameEnum:
+      type: string
+      enum: [SUPER_ADMIN, ADMIN_CABANG, SALES, SURVEYOR, COLLECTION, FINANCE, CUSTOMER, SYSTEM]
+
+    ContractStatusEnum:
+      type: string
+      enum: [draft, approved, active, late, paid_off, repo, cancelled]
+
+    TaskStatusEnum:
+      type: string
+      enum: [inprogress, completed, cancelled]
+
+    TaskAttributeStatusEnum:
+      type: string
+      enum: [inprogress, pending, completed, cancelled]
+
+    SchedulePaymentStatusEnum:
+      type: string
+      enum: [unpaid, partial, paid, overdue]
+
+    MotorStatusEnum:
+      type: string
+      enum: [ready, booked, leased, returned, repo]
+
+    MotorTypeEnum:
+      type: string
+      enum: [Classic, Sport, Matic, Maxi, Bebek]
+
+    FileTypeEnum:
+      type: string
+      enum: [png, jpg, jpeg, pdf, doc, docx]
+
+    BaseResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required: [success, message]
+
+    ErrorDetail:
+      type: object
+      properties:
+        field:
+          type: string
+        message:
+          type: string
+
+    ErrorResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            success:
+              type: boolean
+              enum: [false]
+            error:
+              type: object
+              properties:
+                code:
+                  type: string
+                message:
+                  type: string
+          required: [error]
+
+    ValidationErrorResponse:
+      allOf:
+        - $ref: '#/components/schemas/ErrorResponse'
+        - type: object
+          properties:
+            error:
+              type: object
+              properties:
+                code:
+                  type: string
+                message:
+                  type: string
+                details:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/ErrorDetail'
+
+    PaginationMeta:
+      type: object
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        total_pages:
+          type: integer
+
+    MessageResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              additionalProperties: true
+
+    User:
+      type: object
+      properties:
+        user_id:
+          type: integer
+          format: int64
+        username:
+          type: string
+          nullable: true
+        phone_number:
+          type: string
+        email:
+          type: string
+          format: email
+          nullable: true
+        full_name:
+          type: string
+        is_active:
+          type: boolean
+        failed_attempts:
+          type: integer
+        locked_until:
+          type: string
+          format: date-time
+          nullable: true
+        last_login:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/Role'
+
+    Role:
+      type: object
+      properties:
+        role_id:
+          type: integer
+          format: int64
+        role_name:
+          $ref: '#/components/schemas/RoleNameEnum'
+        description:
+          type: string
+          nullable: true
+
+    Permission:
+      type: object
+      properties:
+        permission_id:
+          type: integer
+          format: int64
+        permission_type:
+          type: string
+        description:
+          type: string
+          nullable: true
+
+    OAuthProvider:
+      type: object
+      properties:
+        provider_id:
+          type: integer
+          format: int64
+        provider_name:
+          type: string
+          enum: [google, apple, facebook, keycloak]
+        client_id:
+          type: string
+        redirect_uri:
+          type: string
+        issuer_url:
+          type: string
+          nullable: true
+        active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    Province:
+      type: object
+      properties:
+        prov_id:
+          type: integer
+          format: int64
+        prov_name:
+          type: string
+
+    Kabupaten:
+      type: object
+      properties:
+        kab_id:
+          type: integer
+          format: int64
+        kab_name:
+          type: string
+        prov_id:
+          type: integer
+          format: int64
+
+    Kecamatan:
+      type: object
+      properties:
+        kec_id:
+          type: integer
+          format: int64
+        kec_name:
+          type: string
+        kab_id:
+          type: integer
+          format: int64
+
+    Kelurahan:
+      type: object
+      properties:
+        kel_id:
+          type: integer
+          format: int64
+        kel_name:
+          type: string
+        kec_id:
+          type: integer
+          format: int64
+
+    Location:
+      type: object
+      properties:
+        location_id:
+          type: integer
+          format: int64
+        street_address:
+          type: string
+          nullable: true
+        postal_code:
+          type: string
+          nullable: true
+        longitude:
+          type: number
+          format: double
+          nullable: true
+        latitude:
+          type: number
+          format: double
+          nullable: true
+        kel_id:
+          type: integer
+          format: int64
+          nullable: true
+
+    TemplateTask:
+      type: object
+      properties:
+        teta_id:
+          type: integer
+          format: int64
+        teta_name:
+          type: string
+        teta_role_id:
+          type: integer
+          format: int64
+        description:
+          type: string
+          nullable: true
+        sequence_no:
+          type: integer
+        is_required:
+          type: boolean
+        call_function:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    TemplateTaskAttribute:
+      type: object
+      properties:
+        tetat_id:
+          type: integer
+          format: int64
+        tetat_name:
+          type: string
+        tetat_teta_id:
+          type: integer
+          format: int64
+        description:
+          type: string
+          nullable: true
+        is_required:
+          type: boolean
+        attribute_type:
+          type: string
+          enum: [file, text, date, boolean, number]
+        created_at:
+          type: string
+          format: date-time
+
+    FileUploadPurposeEnum:
+      type: string
+      enum: [contract_document, task_evidence, motor_asset, customer_document]
+
+    PresignFileData:
+      type: object
+      properties:
+        upload_url:
+          type: string
+        file_url:
+          type: string
+        method:
+          type: string
+          example: PUT
+        expires_in_seconds:
+          type: integer
+        headers:
+          type: object
+          additionalProperties:
+            type: string
+
+    MotorType:
+      type: object
+      properties:
+        moty_id:
+          type: integer
+          format: int64
+        moty_name:
+          $ref: '#/components/schemas/MotorTypeEnum'
+
+    MotorAsset:
+      type: object
+      properties:
+        moas_id:
+          type: integer
+          format: int64
+        file_name:
+          type: string
+        file_size:
+          type: number
+          format: double
+        file_type:
+          $ref: '#/components/schemas/FileTypeEnum'
+        file_url:
+          type: string
+        moas_motor_id:
+          type: integer
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+
+    Motor:
+      type: object
+      properties:
+        motor_id:
+          type: integer
+          format: int64
+        merk:
+          type: string
+        motor_type:
+          $ref: '#/components/schemas/MotorTypeEnum'
+        tahun:
+          type: integer
+        warna:
+          type: string
+          nullable: true
+        nomor_rangka:
+          type: string
+        nomor_mesin:
+          type: string
+        cc_mesin:
+          type: string
+          nullable: true
+        nomor_polisi:
+          type: string
+          nullable: true
+        status_unit:
+          $ref: '#/components/schemas/MotorStatusEnum'
+        harga_otr:
+          type: number
+          format: double
+        motor_moty_id:
+          type: integer
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+
+    Customer:
+      type: object
+      properties:
+        customer_id:
+          type: integer
+          format: int64
+        nik:
+          type: string
+        nama_lengkap:
+          type: string
+        tanggal_lahir:
+          type: string
+          format: date
+          nullable: true
+        no_hp:
+          type: string
+        email:
+          type: string
+          format: email
+          nullable: true
+        pekerjaan:
+          type: string
+          nullable: true
+        perusahaan:
+          type: string
+          nullable: true
+        salary:
+          type: number
+          format: double
+          nullable: true
+        location_id:
+          type: integer
+          format: int64
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    LeasingProduct:
+      type: object
+      properties:
+        product_id:
+          type: integer
+          format: int64
+        kode_produk:
+          type: string
+        nama_produk:
+          type: string
+        tenor_bulan:
+          type: integer
+        dp_persen_min:
+          type: number
+          format: double
+        dp_persen_max:
+          type: number
+          format: double
+        bunga_flat:
+          type: number
+          format: double
+          description: Persentase bunga flat per tahun.
+        admin_fee:
+          type: number
+          format: double
+        asuransi:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+
+    Contract:
+      type: object
+      properties:
+        contract_id:
+          type: integer
+          format: int64
+        contract_number:
+          type: string
+          nullable: true
+        request_date:
+          type: string
+          format: date
+        tanggal_akad:
+          type: string
+          format: date
+          nullable: true
+        tanggal_mulai_cicil:
+          type: string
+          format: date
+          nullable: true
+        tenor_bulan:
+          type: integer
+        nilai_kendaraan:
+          type: number
+          format: double
+        dp_dibayar:
+          type: number
+          format: double
+        pokok_pinjaman:
+          type: number
+          format: double
+        total_pinjaman:
+          type: number
+          format: double
+        cicilan_per_bulan:
+          type: number
+          format: double
+        status:
+          $ref: '#/components/schemas/ContractStatusEnum'
+        customer_id:
+          type: integer
+          format: int64
+        motor_id:
+          type: integer
+          format: int64
+        product_id:
+          type: integer
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    MeContractSummary:
+      type: object
+      properties:
+        contract_id:
+          type: integer
+          format: int64
+        contract_number:
+          type: string
+          nullable: true
+        request_date:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/ContractStatusEnum'
+        motor_name:
+          type: string
+        cicilan_per_bulan:
+          type: number
+          format: double
+        tenor_bulan:
+          type: integer
+        outstanding_amount:
+          type: number
+          format: double
+
+    ScoringDecisionEnum:
+      type: string
+      enum: [pre_approved, manual_review]
+
+    ScoringStubResult:
+      type: object
+      properties:
+        contract_id:
+          type: integer
+          format: int64
+        decision:
+          $ref: '#/components/schemas/ScoringDecisionEnum'
+        score:
+          type: integer
+          minimum: 0
+          maximum: 1000
+        reasons:
+          type: array
+          items:
+            type: string
+        source:
+          type: string
+          example: stub_service
+
+    ContractDocument:
+      type: object
+      properties:
+        ldoc_id:
+          type: integer
+          format: int64
+        file_name:
+          type: string
+        file_size:
+          type: number
+          format: double
+        file_type:
+          $ref: '#/components/schemas/FileTypeEnum'
+        file_url:
+          type: string
+        contract_id:
+          type: integer
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+
+    LeasingTask:
+      type: object
+      properties:
+        task_id:
+          type: integer
+          format: int64
+        task_name:
+          type: string
+        startdate:
+          type: string
+          format: date
+          nullable: true
+        enddate:
+          type: string
+          format: date
+          nullable: true
+        actual_startdate:
+          type: string
+          format: date
+          nullable: true
+        actual_enddate:
+          type: string
+          format: date
+          nullable: true
+        status:
+          $ref: '#/components/schemas/TaskStatusEnum'
+        contract_id:
+          type: integer
+          format: int64
+        role_id:
+          type: integer
+          format: int64
+        sequence_no:
+          type: integer
+        call_function:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+
+    LeasingTaskAttribute:
+      type: object
+      properties:
+        tasa_id:
+          type: integer
+          format: int64
+        tasa_name:
+          type: string
+        tasa_value:
+          type: string
+          nullable: true
+        tasa_status:
+          $ref: '#/components/schemas/TaskAttributeStatusEnum'
+        tasa_task_id:
+          type: integer
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+
+    PaymentSchedule:
+      type: object
+      properties:
+        schedule_id:
+          type: integer
+          format: int64
+        angsuran_ke:
+          type: integer
+        jatuh_tempo:
+          type: string
+          format: date
+        pokok:
+          type: number
+          format: double
+        margin:
+          type: number
+          format: double
+        total_tagihan:
+          type: number
+          format: double
+        status_pembayaran:
+          $ref: '#/components/schemas/SchedulePaymentStatusEnum'
+        tanggal_bayar:
+          type: string
+          format: date
+          nullable: true
+        contract_id:
+          type: integer
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+
+    Payment:
+      type: object
+      properties:
+        payment_id:
+          type: integer
+          format: int64
+        nomor_bukti:
+          type: string
+        jumlah_bayar:
+          type: number
+          format: double
+        tanggal_bayar:
+          type: string
+          format: date
+        metode_pembayaran:
+          type: string
+          enum: [transfer, tunai, virtual_account, minimarket]
+        provider:
+          type: string
+          nullable: true
+        contract_id:
+          type: integer
+          format: int64
+        schedule_id:
+          type: integer
+          format: int64
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+
+    InboxContractItem:
+      type: object
+      properties:
+        contract_id:
+          type: integer
+          format: int64
+        contract_number:
+          type: string
+          nullable: true
+        customer_name:
+          type: string
+        motor_name:
+          type: string
+        request_date:
+          type: string
+          format: date
+        status:
+          type: string
+        current_task_name:
+          type: string
+          nullable: true
+
+    ContractProgress:
+      type: object
+      properties:
+        contract:
+          $ref: '#/components/schemas/Contract'
+        customer:
+          $ref: '#/components/schemas/Customer'
+        motor:
+          $ref: '#/components/schemas/Motor'
+        product:
+          $ref: '#/components/schemas/LeasingProduct'
+        tasks:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeasingTask'
+
+    DashboardSummary:
+      type: object
+      properties:
+        total_contracts:
+          type: integer
+        active_contracts:
+          type: integer
+        overdue_contracts:
+          type: integer
+        pending_tasks:
+          type: integer
+        due_today:
+          type: integer
+        total_collection_today:
+          type: number
+          format: double
+
+    LoginRequest:
+      type: object
+      properties:
+        identifier:
+          type: string
+          description: phone number atau email
+        password:
+          type: string
+          nullable: true
+        pin:
+          type: string
+          minLength: 6
+          maxLength: 6
+          nullable: true
+        login_method:
+          type: string
+          enum: [password, pin]
+      required: [identifier, login_method]
+
+    RefreshTokenRequest:
+      type: object
+      required: [refresh_token]
+      properties:
+        refresh_token:
+          type: string
+
+    LogoutRequest:
+      type: object
+      properties:
+        refresh_token:
+          type: string
+
+    AuthTokenData:
+      type: object
+      properties:
+        access_token:
+          type: string
+        refresh_token:
+          type: string
+        token_type:
+          type: string
+          example: Bearer
+        expires_in:
+          type: integer
+        user:
+          $ref: '#/components/schemas/User'
+
+    AuthSuccessResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/AuthTokenData'
+
+    RefreshTokenResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                access_token:
+                  type: string
+                refresh_token:
+                  type: string
+                token_type:
+                  type: string
+                expires_in:
+                  type: integer
+
+    MeResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/User'
+
+    MeContractListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/MeContractSummary'
+            meta:
+              $ref: '#/components/schemas/PaginationMeta'
+
+    CreateUserRequest:
+      type: object
+      required: [phone_number, full_name]
+      properties:
+        username:
+          type: string
+          nullable: true
+        phone_number:
+          type: string
+        email:
+          type: string
+          format: email
+          nullable: true
+        full_name:
+          type: string
+        password:
+          type: string
+          nullable: true
+        pin:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+          default: true
+        role_ids:
+          type: array
+          items:
+            type: integer
+            format: int64
+
+    UpdateUserRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          nullable: true
+        phone_number:
+          type: string
+        email:
+          type: string
+          format: email
+          nullable: true
+        full_name:
+          type: string
+        is_active:
+          type: boolean
+
+    AssignUserRolesRequest:
+      type: object
+      required: [role_ids]
+      properties:
+        role_ids:
+          type: array
+          minItems: 1
+          items:
+            type: integer
+            format: int64
+
+    UserResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/User'
+
+    UserRoleResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                  format: int64
+                roles:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Role'
+
+    RoleListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Role'
+
+    PermissionListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Permission'
+
+    RolePermissionResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                role:
+                  $ref: '#/components/schemas/Role'
+                permissions:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Permission'
+
+    AssignRolePermissionsRequest:
+      type: object
+      required: [permission_ids]
+      properties:
+        permission_ids:
+          type: array
+          minItems: 1
+          items:
+            type: integer
+            format: int64
+
+    CreateOAuthProviderRequest:
+      type: object
+      required: [provider_name, client_id, client_secret, redirect_uri]
+      properties:
+        provider_name:
+          type: string
+          enum: [google, apple, facebook, keycloak]
+        client_id:
+          type: string
+        client_secret:
+          type: string
+        redirect_uri:
+          type: string
+        issuer_url:
+          type: string
+          nullable: true
+        active:
+          type: boolean
+          default: true
+
+    UpdateOAuthProviderRequest:
+      type: object
+      properties:
+        client_id:
+          type: string
+        client_secret:
+          type: string
+        redirect_uri:
+          type: string
+        issuer_url:
+          type: string
+          nullable: true
+        active:
+          type: boolean
+
+    LinkOAuthRequest:
+      type: object
+      required: [provider_id, auth_code, redirect_uri]
+      properties:
+        provider_id:
+          type: integer
+          format: int64
+        auth_code:
+          type: string
+        redirect_uri:
+          type: string
+
+    OAuthProviderResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/OAuthProvider'
+
+    OAuthProviderListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/OAuthProvider'
+
+    CreateLocationRequest:
+      type: object
+      properties:
+        street_address:
+          type: string
+        postal_code:
+          type: string
+        longitude:
+          type: number
+          format: double
+        latitude:
+          type: number
+          format: double
+        kel_id:
+          type: integer
+          format: int64
+      required: [kel_id]
+
+    LocationResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/Location'
+
+    ProvinceListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Province'
+
+    KabupatenListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Kabupaten'
+
+    KecamatanListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Kecamatan'
+
+    KelurahanListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Kelurahan'
+
+    CreateTemplateTaskRequest:
+      type: object
+      required: [teta_name, teta_role_id, sequence_no]
+      properties:
+        teta_name:
+          type: string
+        teta_role_id:
+          type: integer
+          format: int64
+        description:
+          type: string
+        sequence_no:
+          type: integer
+        is_required:
+          type: boolean
+          default: true
+        call_function:
+          type: string
+          nullable: true
+
+    CreateTemplateTaskAttributeRequest:
+      type: object
+      required: [tetat_name, attribute_type]
+      properties:
+        tetat_name:
+          type: string
+        description:
+          type: string
+        is_required:
+          type: boolean
+          default: true
+        attribute_type:
+          type: string
+          enum: [file, text, date, boolean, number]
+
+    TemplateTaskResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/TemplateTask'
+
+    TemplateTaskListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/TemplateTask'
+
+    TemplateTaskAttributeResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/TemplateTaskAttribute'
+
+    TemplateTaskAttributeListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/TemplateTaskAttribute'
+
+    PresignFileRequest:
+      type: object
+      required: [file_name, file_type, file_size, purpose]
+      properties:
+        file_name:
+          type: string
+        file_type:
+          $ref: '#/components/schemas/FileTypeEnum'
+        file_size:
+          type: number
+          format: double
+        purpose:
+          $ref: '#/components/schemas/FileUploadPurposeEnum'
+
+    PresignFileResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/PresignFileData'
+
+    CreateMotorRequest:
+      type: object
+      required:
+        - motor_type
+        - tahun
+        - nomor_rangka
+        - nomor_mesin
+        - harga_otr
+        - motor_moty_id
+      properties:
+        merk:
+          type: string
+          default: Honda
+        motor_type:
+          $ref: '#/components/schemas/MotorTypeEnum'
+        tahun:
+          type: integer
+        warna:
+          type: string
+        nomor_rangka:
+          type: string
+        nomor_mesin:
+          type: string
+        cc_mesin:
+          type: string
+        nomor_polisi:
+          type: string
+          nullable: true
+        status_unit:
+          $ref: '#/components/schemas/MotorStatusEnum'
+        harga_otr:
+          type: number
+          format: double
+        motor_moty_id:
+          type: integer
+          format: int64
+
+    UpdateMotorRequest:
+      type: object
+      properties:
+        warna:
+          type: string
+        nomor_polisi:
+          type: string
+          nullable: true
+        status_unit:
+          $ref: '#/components/schemas/MotorStatusEnum'
+        harga_otr:
+          type: number
+          format: double
+
+    CreateMotorAssetRequest:
+      type: object
+      required: [file_name, file_size, file_type, file_url]
+      properties:
+        file_name:
+          type: string
+        file_size:
+          type: number
+          format: double
+        file_type:
+          $ref: '#/components/schemas/FileTypeEnum'
+        file_url:
+          type: string
+
+    MotorResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/Motor'
+
+    MotorDetailResponse:
+      allOf:
+        - $ref: '#/components/schemas/MotorResponse'
+        - type: object
+          properties:
+            data:
+              allOf:
+                - $ref: '#/components/schemas/Motor'
+                - type: object
+                  properties:
+                    assets:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/MotorAsset'
+
+    MotorAssetResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/MotorAsset'
+
+    MotorListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Motor'
+            meta:
+              $ref: '#/components/schemas/PaginationMeta'
+
+    MotorTypeListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/MotorType'
+
+    CreateCustomerRequest:
+      type: object
+      required: [nik, nama_lengkap, no_hp]
+      properties:
+        nik:
+          type: string
+          minLength: 16
+          maxLength: 16
+        nama_lengkap:
+          type: string
+        tanggal_lahir:
+          type: string
+          format: date
+        no_hp:
+          type: string
+        email:
+          type: string
+          format: email
+        pekerjaan:
+          type: string
+        perusahaan:
+          type: string
+        salary:
+          type: number
+          format: double
+        location_id:
+          type: integer
+          format: int64
+
+    CustomerResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/Customer'
+
+    LeasingProductListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/LeasingProduct'
+            meta:
+              $ref: '#/components/schemas/PaginationMeta'
+
+    SimulationRequest:
+      type: object
+      required: [motor_id, product_id, dp_dibayar]
+      properties:
+        motor_id:
+          type: integer
+          format: int64
+        product_id:
+          type: integer
+          format: int64
+        dp_dibayar:
+          type: number
+          format: double
+        tenor_override:
+          type: integer
+          nullable: true
+
+    SimulationResult:
+      type: object
+      properties:
+        nilai_kendaraan:
+          type: number
+          format: double
+        dp_dibayar:
+          type: number
+          format: double
+        dp_persen:
+          type: number
+          format: double
+        pokok_pinjaman:
+          type: number
+          format: double
+        margin_total:
+          type: number
+          format: double
+        total_pinjaman:
+          type: number
+          format: double
+        cicilan_per_bulan:
+          type: number
+          format: double
+        tenor_bulan:
+          type: integer
+
+    SimulationResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/SimulationResult'
+
+    CreateContractRequest:
+      type: object
+      required:
+        - customer_id
+        - motor_id
+        - product_id
+        - tenor_bulan
+        - nilai_kendaraan
+        - dp_dibayar
+      properties:
+        customer_id:
+          type: integer
+          format: int64
+        motor_id:
+          type: integer
+          format: int64
+        product_id:
+          type: integer
+          format: int64
+        request_date:
+          type: string
+          format: date
+        tenor_bulan:
+          type: integer
+          minimum: 12
+          maximum: 60
+        nilai_kendaraan:
+          type: number
+          format: double
+        dp_dibayar:
+          type: number
+          format: double
+
+    UpdateContractApplicationRequest:
+      type: object
+      description: Pengajuan hanya bisa diubah saat kontrak berstatus `draft`.
+      properties:
+        motor_id:
+          type: integer
+          format: int64
+        product_id:
+          type: integer
+          format: int64
+        tenor_bulan:
+          type: integer
+          minimum: 12
+          maximum: 60
+        dp_dibayar:
+          type: number
+          format: double
+        notes:
+          type: string
+          nullable: true
+
+    UpdateContractStatusRequest:
+      type: object
+      required: [status]
+      properties:
+        status:
+          $ref: '#/components/schemas/ContractStatusEnum'
+        reason:
+          type: string
+          nullable: true
+
+    ScoringStubRequest:
+      type: object
+      properties:
+        force_decision:
+          $ref: '#/components/schemas/ScoringDecisionEnum'
+        notes:
+          type: string
+          nullable: true
+
+    ScoringStubResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/ScoringStubResult'
+
+    CreateContractDocumentRequest:
+      type: object
+      required: [file_name, file_size, file_type, file_url]
+      properties:
+        file_name:
+          type: string
+        file_size:
+          type: number
+          format: double
+        file_type:
+          $ref: '#/components/schemas/FileTypeEnum'
+        file_url:
+          type: string
+
+    ContractResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/Contract'
+
+    ContractDetailResponse:
+      allOf:
+        - $ref: '#/components/schemas/ContractResponse'
+        - type: object
+          properties:
+            data:
+              allOf:
+                - $ref: '#/components/schemas/Contract'
+                - type: object
+                  properties:
+                    customer:
+                      $ref: '#/components/schemas/Customer'
+                    motor:
+                      $ref: '#/components/schemas/Motor'
+                    product:
+                      $ref: '#/components/schemas/LeasingProduct'
+                    documents:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/ContractDocument'
+
+    ContractDocumentResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/ContractDocument'
+
+    UpdateLeasingTaskRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/TaskStatusEnum'
+        actual_startdate:
+          type: string
+          format: date
+        actual_enddate:
+          type: string
+          format: date
+        call_function:
+          type: string
+
+    CreateTaskAttributeRequest:
+      type: object
+      required: [tasa_name]
+      properties:
+        tasa_name:
+          type: string
+        tasa_value:
+          type: string
+        tasa_status:
+          $ref: '#/components/schemas/TaskAttributeStatusEnum'
+
+    LeasingTaskResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/LeasingTask'
+
+    TaskAttributeResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/LeasingTaskAttribute'
+
+    LeasingTaskListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                allOf:
+                  - $ref: '#/components/schemas/LeasingTask'
+                  - type: object
+                    properties:
+                      attributes:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/LeasingTaskAttribute'
+
+    GenerateScheduleRequest:
+      type: object
+      properties:
+        start_date:
+          type: string
+          format: date
+          nullable: true
+
+    ScheduleListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/PaymentSchedule'
+
+    CreatePaymentRequest:
+      type: object
+      required: [nomor_bukti, jumlah_bayar, tanggal_bayar, metode_pembayaran, contract_id]
+      properties:
+        nomor_bukti:
+          type: string
+        jumlah_bayar:
+          type: number
+          format: double
+        tanggal_bayar:
+          type: string
+          format: date
+        metode_pembayaran:
+          type: string
+          enum: [transfer, tunai, virtual_account, minimarket]
+        provider:
+          type: string
+          nullable: true
+        contract_id:
+          type: integer
+          format: int64
+        schedule_id:
+          type: integer
+          format: int64
+          nullable: true
+
+    PaymentResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/Payment'
+
+    PaymentListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Payment'
+
+    InboxContractListResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/InboxContractItem'
+            meta:
+              $ref: '#/components/schemas/PaginationMeta'
+
+    ContractProgressResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/ContractProgress'
+
+    DashboardSummaryResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/DashboardSummary'
